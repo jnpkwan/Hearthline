@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e6e8eb">
+<meta name="theme-color" content="#f3f4f6">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hearthline">
@@ -43,30 +43,34 @@
   .dot.off { background: #ff3b30; }
   h1 { font-family: var(--sf-display); font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin: 10px 4px 16px; }
 
-  /* The mirror plate: the one memorable thing */
-  .plate {
-    position: relative; overflow: hidden; border-radius: 28px; padding: 26px 24px 24px;
-    background:
-      linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.85) 44%, rgba(255,255,255,0) 52%),
-      linear-gradient(160deg, #fafbfc 0%, #d4d8dd 26%, #f4f5f7 48%, #b9bec5 74%, #e3e6ea 100%);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.95),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.12),
-      inset 0 0 0 0.5px rgba(0, 0, 0, 0.14),
-      0 18px 40px -22px rgba(40, 46, 56, 0.55);
-  }
-  .plate .label { font-size: 15px; font-weight: 600; color: #4a4d53; text-shadow: 0 1px 0 rgba(255,255,255,0.7); }
-  .plate .value {
-    font-family: var(--sf-rounded); font-weight: 700; font-size: 68px; line-height: 1; letter-spacing: -0.03em;
-    margin: 10px 0 8px; color: #26282c; font-variant-numeric: tabular-nums;
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 -1px 0 rgba(0, 0, 0, 0.08);
-  }
-  .plate .sub { font-size: 15px; color: #4f535a; text-shadow: 0 1px 0 rgba(255,255,255,0.6); }
-  .plate .pace { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600;
-    color: var(--apple-ink); padding: 8px 13px; border-radius: 999px; background: rgba(255, 255, 255, 0.62);
-    box-shadow: inset 0 0 0 0.5px rgba(61, 122, 18, 0.25); }
-  .plate .pace::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--apple); }
-  .pace.hidden { display: none; }
+  /* Live power ring: the one memorable thing */
+  .hero { border-radius: 28px; padding: 22px 20px 20px; text-align: center;
+    background: linear-gradient(180deg, #fdfdfe 0%, #eceef1 100%);
+    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 16px 36px -24px rgba(40, 46, 56, 0.5); }
+  .ring-wrap { position: relative; width: 232px; height: 232px; margin: 2px auto 0; }
+  .ring { width: 100%; height: 100%; display: block; }
+  .ring circle { fill: none; stroke-width: 16; }
+  .ring .track { stroke: #e2e5e9; }
+  .ring .prog { stroke: url(#ringg); stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(125, 194, 66, 0.55));
+    transition: stroke-dasharray 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .ring .spark { stroke: rgba(255, 255, 255, 0.95); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 1.2 98.8;
+    animation: flow 3s linear infinite; }
+  .ring .spark.off { display: none; }
+  @keyframes flow { to { stroke-dashoffset: -100; } }
+  .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring-num { font-family: var(--sf-rounded); font-size: 56px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ring-num .u { font-size: 22px; font-weight: 600; color: var(--ink-2); margin-left: 3px; letter-spacing: 0; }
+  .ring-sub { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--apple-ink); }
+  .ring-cap { font-size: 13px; color: var(--ink-2); margin: 6px 0 18px; min-height: 18px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; text-align: left; border-top: 0.5px solid var(--hair); padding-top: 16px; }
+  .split > div + div { border-left: 0.5px solid var(--hair); padding-left: 16px; }
+  .split .k { font-size: 13px; color: var(--ink-2); }
+  .split .v { font-family: var(--sf-rounded); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 3px 0 2px; font-variant-numeric: tabular-nums; }
+  .split .v.green { color: var(--apple-ink); }
+  .split .s { font-size: 13px; color: var(--ink-2); }
+  .dot.live { animation: pulse 2s ease-out infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(125, 194, 66, 0.55); } 100% { box-shadow: 0 0 0 8px rgba(125, 194, 66, 0); } }
+  @media (prefers-reduced-motion: reduce) { .ring .spark { display: none; } .dot.live { animation: none; } .ring .prog { transition: none; } }
 
   .group-title { font-size: 13px; color: var(--ink-2); margin: 28px 20px 7px; }
   .group { background: var(--surface); border-radius: 16px; overflow: hidden;
@@ -108,7 +112,7 @@
   .note.err { color: var(--red-ink); }
   .foot { font-size: 13px; color: var(--ink-2); margin: 7px 20px 0; }
 
-  @media (max-width: 370px) { .plate .value { font-size: 56px; } h1 { font-size: 30px; } }
+  @media (max-width: 370px) { .ring-wrap { width: 204px; height: 204px; } .ring-num { font-size: 48px; } .split .v { font-size: 26px; } h1 { font-size: 30px; } }
 </style>
 </head>
 <body>
@@ -119,21 +123,30 @@
   </div>
   <h1>Hearthline</h1>
 
-  <section class="plate" aria-live="polite">
-    <div class="label">Today so far</div>
-    <div class="value" id="pesoToday">—</div>
-    <div class="sub" id="kwhToday">Waiting for readings</div>
-    <div class="pace hidden" id="pace"></div>
+  <section class="hero">
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9ee6b"/><stop offset="1" stop-color="#4f9a1f"/></linearGradient></defs>
+        <circle class="track" cx="100" cy="100" r="84"/>
+        <circle class="prog" id="ringProg" cx="100" cy="100" r="84" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/>
+        <circle class="spark off" id="ringSpark" cx="100" cy="100" r="84" pathLength="100" transform="rotate(-90 100 100)"/>
+      </svg>
+      <div class="ring-center" aria-live="polite">
+        <div class="ring-num"><span id="watts">—</span><span class="u">W</span></div>
+        <div class="ring-sub" id="wattsCost">Using now</div>
+      </div>
+    </div>
+    <div class="ring-cap" id="ringCap">&nbsp;</div>
+    <div class="split">
+      <div><div class="k">Today so far</div><div class="v" id="pesoToday">—</div><div class="s" id="kwhToday">Waiting for the first reading</div></div>
+      <div><div class="k">On pace for</div><div class="v green" id="pace">—</div><div class="s" id="paceSub">by midnight</div></div>
+    </div>
   </section>
 
   <div class="banner hidden" id="banner"></div>
 
   <div class="group-title">Right now</div>
   <div class="group">
-    <div class="row">
-      <div><div class="name">Using</div><div class="detail" id="wattsCost">&nbsp;</div></div>
-      <div class="right"><div class="num"><span id="watts">—</span><span class="unit">W</span></div></div>
-    </div>
     <div class="row">
       <div><div class="name">Voltage</div><div class="detail">Normal is 207–253 V</div></div>
       <div class="right"><div class="num"><span id="volts">—</span><span class="unit">V</span></div><div class="state" id="voltsTag">&nbsp;</div></div>
@@ -257,8 +270,22 @@
     banner(RATE ? "" : "Add your rate per kWh in Settings to see pesos.");
 
     // Right now
-    if (has(live, "w")) { $("watts").textContent = fmt(live.w, 0); $("wattsCost").textContent = RATE ? peso(live.w / 1000 * RATE) + " per hour at this rate" : "\u00a0"; }
-    else { $("watts").textContent = "—"; $("wattsCost").textContent = "\u00a0"; }
+    var peak = today.reduce(function (mx, p) { return has(p, "w") && p.w > mx ? p.w : mx; }, 0);
+    var online = live && has(live, "ts") && Date.now() - live.ts <= OFFLINE_AFTER_MS;
+    if (has(live, "w")) {
+      $("watts").textContent = fmt(live.w, 0);
+      $("wattsCost").textContent = RATE ? peso(live.w / 1000 * RATE) + " per hour" : "Using now";
+      var scale = Math.max(peak, live.w, 500);
+      $("ringProg").setAttribute("stroke-dasharray", Math.min(100, live.w / scale * 100).toFixed(1) + " 100");
+      $("ringCap").textContent = peak > 0 ? "A full ring is today's peak of " + fmt(peak, 0) + " W" : "\u00a0";
+      var spark = $("ringSpark");
+      spark.classList.toggle("off", !online || live.w <= 0);
+      spark.style.animationDuration = Math.max(1.1, 7 - live.w / 300).toFixed(2) + "s";
+    } else {
+      $("watts").textContent = "—"; $("wattsCost").textContent = "Using now";
+      $("ringProg").setAttribute("stroke-dasharray", "0 100"); $("ringCap").textContent = "\u00a0";
+      $("ringSpark").classList.add("off");
+    }
 
     if (has(live, "v")) {
       $("volts").textContent = fmt(live.v, 0);
@@ -278,17 +305,16 @@
     var first = today.length ? today[0] : null, pace = $("pace");
     if (has(live, "kwh") && has(first, "kwh") && live.kwh >= first.kwh) {
       var kwhDay = live.kwh - first.kwh;
-      $("pesoToday").textContent = RATE ? peso(kwhDay * RATE) : fmt(kwhDay, 2) + " kWh";
+      $("pesoToday").textContent = RATE ? pesoWhole(kwhDay * RATE) : fmt(kwhDay, 2) + " kWh";
       $("kwhToday").textContent = fmt(kwhDay, 2) + " kWh since " + (first.ts - midnight() < 600000 ? "midnight" : clock(first.ts));
       var hrs = (live.ts - first.ts) / 3600000;
       if (RATE && hrs >= 1 && first.ts - midnight() < 600000) {
-        pace.textContent = "On pace for " + pesoWhole(kwhDay / hrs * 24 * RATE) + " today";
-        pace.classList.remove("hidden");
-      } else { pace.classList.add("hidden"); }
+        pace.textContent = pesoWhole(kwhDay / hrs * 24 * RATE); $("paceSub").textContent = "by midnight";
+      } else { pace.textContent = "—"; $("paceSub").textContent = RATE ? "after an hour of data" : "add your rate"; }
     } else {
       $("pesoToday").textContent = "—";
-      $("kwhToday").textContent = today.length ? "Energy counter reset. Waiting for new readings." : "Waiting for the first reading";
-      pace.classList.add("hidden");
+      $("kwhToday").textContent = today.length ? "Counter reset. Waiting." : "Waiting for the first reading";
+      pace.textContent = "—";
     }
 
     // Always-on load: 10th percentile of 1–5 AM watts
@@ -343,12 +369,12 @@
     var nowX = x(Date.now());
     $("chart").innerHTML =
       '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Power use today. Peak ' + fmt(max, 0) + ' watts.">' +
-      '<defs><linearGradient id="fillg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dc242" stop-opacity="0.32"/><stop offset="1" stop-color="#7dc242" stop-opacity="0"/></linearGradient></defs>' +
+      '<defs><linearGradient id="fillg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dc242" stop-opacity="0.45"/><stop offset="1" stop-color="#7dc242" stop-opacity="0"/></linearGradient></defs>' +
       '<text x="0" y="10" font-size="11" fill="#8e8e93">Peak ' + fmt(max, 0) + ' W</text>' +
       ticks +
       '<line x1="0" y1="' + (H - padB) + '" x2="' + W + '" y2="' + (H - padB) + '" stroke="rgba(60,60,67,0.18)"/>' +
       (pts.length > 1
-        ? '<path d="' + area + '" fill="url(#fillg)"/><polyline points="' + line + '" fill="none" stroke="#5fa52a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' +
+        ? '<path d="' + area + '" fill="url(#fillg)"/><polyline points="' + line + '" fill="none" stroke="#5fa52a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
           '<circle cx="' + x(pts[pts.length - 1].ts).toFixed(1) + '" cy="' + y(pts[pts.length - 1].w).toFixed(1) + '" r="4" fill="#7dc242" stroke="#fff" stroke-width="2"/>'
         : '<text x="' + W / 2 + '" y="' + (H / 2) + '" font-size="14" fill="#8e8e93" text-anchor="middle">No readings yet today</text>') +
       '<line x1="' + nowX + '" y1="' + top + '" x2="' + nowX + '" y2="' + (H - padB) + '" stroke="rgba(60,60,67,0.25)" stroke-dasharray="2 3"/>' +
