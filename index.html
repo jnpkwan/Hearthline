@@ -17,7 +17,7 @@
     --ink: #1d1d1f; --ink2: rgba(60,60,67,.72); --ink3: rgba(60,60,67,.36); --hair: rgba(60,60,67,.18);
     --green: #7dc242; --green-deep: #4f9a1f; --green-ink: #3a7510; --track: #e4e7eb;
     --amber: #9a5200; --red: #c4001a; --red-dot: #ff3b30;
-    --glass: rgba(250,251,252,.86); --glass-edge: rgba(255,255,255,.9); --shadow: 0 10px 30px rgba(20,24,32,.16);
+    --glass: rgba(250,251,252,.86); --glass-edge: rgba(255,255,255,.9); --spring: cubic-bezier(.3,1.32,.45,1); --shadow: 0 10px 30px rgba(20,24,32,.16);
     --sf: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
     --round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
   }
@@ -31,7 +31,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   [hidden] { display: none !important; }
   html { background: var(--bg); -webkit-text-size-adjust: 100%; }
-  body { margin: 0; color: var(--ink); font: 400 17px/1.3 var(--sf); letter-spacing: -.012em; -webkit-font-smoothing: antialiased; }
+  body { overflow-x: clip; margin: 0; color: var(--ink); font: 400 17px/1.3 var(--sf); letter-spacing: -.012em; -webkit-font-smoothing: antialiased; }
   button { font: inherit; color: inherit; letter-spacing: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
   :focus-visible { outline: 3px solid var(--green-deep); outline-offset: 2px; }
 
@@ -39,7 +39,7 @@
     display: grid; place-items: center; font-weight: 600; background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(24px); backdrop-filter: saturate(180%) blur(24px);
     border-bottom: .5px solid var(--hair); opacity: 0; pointer-events: none; transition: opacity .18s; }
   .nav.on { opacity: 1; }
-  main { max-width: 600px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 118px); }
+  main { overflow-x: clip; max-width: 600px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 118px); }
   .title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 4px 14px; }
   h1 { font: 700 34px/1.12 var(--sf); letter-spacing: -.024em; margin: 0; }
   .status { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 500; color: var(--ink2); white-space: nowrap; }
@@ -48,28 +48,38 @@
   .dot.off { background: var(--red-dot); }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(125,194,66,.55); } 100% { box-shadow: 0 0 0 9px rgba(125,194,66,0); } }
 
-  .card { background: var(--card); border-radius: 26px; }
-  .hero { padding: 26px 20px 20px; text-align: center; }
-  .ring-wrap { position: relative; width: min(252px, 68vw); aspect-ratio: 1; margin: 0 auto; }
-  .ring { width: 100%; height: 100%; display: block; }
-  .ring circle { fill: none; stroke-width: 21; }
-  .ring .track { stroke: var(--track); }
-  .ring .prog { stroke: url(#rg); stroke-linecap: round; transition: stroke-dasharray .8s cubic-bezier(.2,.8,.2,1); }
-  .ring .prog.zero { opacity: 0; }
-  .ring .spark { stroke: rgba(255,255,255,.95); stroke-width: 9; stroke-linecap: round; stroke-dasharray: .8 99.2; animation: flow 3s linear infinite; }
-  @keyframes flow { to { stroke-dashoffset: -100; } }
-  .ring-in { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
-  .watts { font: 700 58px/1 var(--round); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
-  .watts small { font-size: 22px; font-weight: 600; color: var(--ink2); letter-spacing: 0; margin-left: 3px; }
-  .watts.none { color: var(--ink3); } .watts.none small { display: none; }
-  .under { margin-top: 7px; font-size: 15px; font-weight: 600; color: var(--green-ink); }
-  .cap:empty { display: none; } .cap { margin: 14px auto 0; max-width: 34ch; font-size: 13px; color: var(--ink2); }
+  .card { position: relative; z-index: 1; background: var(--card); border-radius: 26px; }
+  .hero { position: relative; display: block; width: min(100%, 384px); aspect-ratio: 1; margin: -6px auto 2px; border-radius: 50%; }
+  .hero canvas { position: absolute; inset: -7%; width: 114%; height: 114%; pointer-events: none; }
+  .hero-in { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; transition: transform .45s var(--spring); }
+  .hero:active .hero-in { transform: scale(.955); }
+  .lead { font-size: 15px; font-weight: 500; color: var(--ink2); }
+  .watts { font: 600 76px/1 var(--round); letter-spacing: -.045em; font-variant-numeric: tabular-nums; margin: 5px 0 7px; white-space: nowrap; }
+  .watts small { font-size: 25px; font-weight: 600; color: var(--ink2); letter-spacing: 0; margin-left: 4px; }
+  .watts.word { font: 700 44px/1.1 var(--sf); letter-spacing: -.03em; }
+  .watts.word small { display: none; }
+  .under { font-size: 15px; font-weight: 600; color: var(--green-ink); max-width: 20ch; }
+  .under.dim { font-weight: 400; color: var(--ink2); }
+  .money { padding: 18px 18px 16px; }
+  .money .top { display: flex; justify-content: space-between; gap: 14px; }
+  .money .top > div + div { text-align: right; }
+  .k { font-size: 15px; font-weight: 500; color: var(--ink2); }
+  .v { font: 700 32px/1.1 var(--round); letter-spacing: -.03em; margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .v.g { color: var(--green-ink); }
+  .bar { height: 8px; margin: 15px 0 10px; border-radius: 8px; background: var(--track); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 100%; border-radius: 8px; background: linear-gradient(90deg, #b4ea66, #5fae2b); transform: translateX(-101%); transition: transform 1.1s cubic-bezier(.2,.8,.2,1); }
+  .money .s { font-size: 13px; color: var(--ink2); }
   .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-  .tile { padding: 15px 16px 16px; border-radius: 22px; }
-  .tile .k { font-size: 15px; font-weight: 600; }
-  .tile .v { font: 700 30px/1.1 var(--round); letter-spacing: -.025em; margin: 9px 0 4px; font-variant-numeric: tabular-nums; }
-  .tile .v.g { color: var(--green-ink); }
-  .tile .s { font-size: 13px; color: var(--ink2); }
+  .tile { padding: 16px; border-radius: 22px; }
+  .tile .n { min-height: 34px; display: flex; align-items: baseline; font: 700 28px/34px var(--round); letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-top: 3px; }
+  .tile .n small { font: 500 15px var(--sf); color: var(--ink2); letter-spacing: 0; margin-left: 4px; }
+  .tile .n.word { font: 500 15px/34px var(--sf); letter-spacing: -.01em; color: var(--ink2); }
+  .gauge { position: relative; height: 6px; margin: 15px 0 11px; border-radius: 6px; background: var(--track); }
+  .gauge b { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: var(--green); opacity: .38; }
+  .gauge i { position: absolute; top: 50%; left: 0; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: var(--green-deep); border: 3.5px solid var(--card); box-shadow: 0 1px 5px rgba(0,0,0,.28); transition: left .9s var(--spring), opacity .3s, background .3s; }
+  .gauge.none i { opacity: 0; } .gauge.none b { opacity: .16; }
+  .gauge.warn i { background: #ff9f0a; } .gauge.bad i { background: var(--red-dot); }
+  .tile .st { margin: 0; }
 
   h2 { font: 700 22px/1.2 var(--sf); letter-spacing: -.02em; margin: 30px 4px 11px; }
   .lab { font-size: 13px; color: var(--ink2); margin: 28px 16px 7px; }
@@ -92,35 +102,49 @@
   .secret { -webkit-text-security: disc; }
   .link { color: var(--green-ink); font-weight: 500; }
 
-  .note { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 14px 16px; border-radius: 22px; text-align: left; font-size: 15px; background: var(--card); }
+  .note { position: relative; z-index: 1; display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 14px 16px; border-radius: 22px; text-align: left; font-size: 15px; background: var(--card); }
   .note:disabled { cursor: default; } .note b { color: var(--ink); display: block; font-size: 17px; font-weight: 600; margin-bottom: 2px; }
   .note span { color: var(--ink2); }
 
-  .seg { display: grid; grid-template-columns: 1fr 1fr; padding: 2px; border-radius: 100px; background: var(--fill); margin-bottom: 14px; }
+  .thumb { position: absolute; z-index: 0; transition: transform .46s var(--spring), width .46s var(--spring); }
+  .seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 2px; border-radius: 100px; background: var(--fill); margin-bottom: 14px; }
   .seg button { min-height: 34px; border-radius: 100px; font-size: 14px; font-weight: 500; }
-  .seg button[aria-selected=true] { background: var(--seg); font-weight: 600; box-shadow: 0 2px 7px rgba(0,0,0,.13); }
+  .seg button { position: relative; z-index: 1; } .seg button[aria-selected=true] { font-weight: 600; }
+  .seg .thumb { top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); border-radius: 100px; background: var(--seg); box-shadow: 0 2px 7px rgba(0,0,0,.13); }
   .chart { padding: 18px 16px 12px; }
   .chart .big { font: 700 30px/1.1 var(--round); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
   .chart .s { font-size: 15px; color: var(--ink2); margin: 2px 0 14px; }
+  .chart svg { touch-action: pan-y; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+  .draw { stroke-dasharray: 1; animation: draw 1.1s cubic-bezier(.4,0,.2,1) both; } @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .fade { animation: fade .7s .45s both; } @keyframes fade { from { opacity: 0; } }
+  .grow { transform-box: fill-box; transform-origin: 50% 100%; animation: grow .62s var(--spring) both; } @keyframes grow { from { transform: scaleY(0); } }
   .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
   svg text { font-family: var(--sf); font-size: 12px; fill: var(--ink2); }
 
   .tabs { position: fixed; z-index: 6; left: 50%; bottom: calc(env(safe-area-inset-bottom) * .5 + 14px); transform: translateX(-50%); display: flex; padding: 4px; border-radius: 100px;
     background: var(--glass); -webkit-backdrop-filter: saturate(190%) blur(26px); backdrop-filter: saturate(190%) blur(26px); box-shadow: var(--shadow), inset 0 0 0 .5px var(--glass-edge); }
-  .tabs button { width: 98px; min-height: 54px; border-radius: 100px; display: grid; place-items: center; align-content: center; gap: 2px; font-size: 11px; font-weight: 600; letter-spacing: 0; }
+  .tabs .thumb { top: 4px; bottom: 4px; left: 4px; width: 98px; border-radius: 100px; background: var(--fill); }
+  .tabs button { position: relative; z-index: 1; transition: color .25s; width: 98px; min-height: 54px; border-radius: 100px; display: grid; place-items: center; align-content: center; gap: 2px; font-size: 11px; font-weight: 600; letter-spacing: 0; }
   .tabs svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .tabs button[aria-current=page] { color: var(--green-ink); background: var(--fill); }
+  .tabs button svg { transition: transform .45s var(--spring); }
+  .tabs button:active svg { transform: scale(.84); }
+  .tabs button[aria-current=page] { color: var(--green-ink); }
+  .tabs button[aria-current=page] svg { transform: scale(1.08); }
 
   dialog { border: 0; padding: 0; color: inherit; background: var(--bg); width: 100%; max-width: 600px; max-height: none; height: calc(100dvh - 40px - env(safe-area-inset-top)); margin: auto auto 0; border-radius: 34px 34px 0 0; overflow-y: auto; overscroll-behavior: contain; }
   dialog::backdrop { background: rgba(0,0,0,.36); }
   dialog[open] { animation: up .34s cubic-bezier(.2,.85,.25,1); }
   @keyframes up { from { transform: translateY(60%); } }
   .sheet { padding: 0 16px calc(env(safe-area-inset-bottom) + 36px); }
-  .sheet-top { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 70px 1fr 70px; align-items: center; min-height: 60px; margin: 0 -16px; padding: 0 16px; font-weight: 600; text-align: center; background: var(--bg); }
+  .sheet-top::before { content: ""; position: absolute; top: 7px; left: 50%; width: 38px; height: 5px; margin-left: -19px; border-radius: 5px; background: var(--ink3); }
+  .sheet-top { touch-action: none; position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 70px 1fr 70px; align-items: center; min-height: 60px; margin: 0 -16px; padding: 0 16px; font-weight: 600; text-align: center; background: var(--bg); }
   .sheet-top button { justify-self: end; min-height: 44px; font-weight: 600; color: var(--green-ink); }
   .sig { padding: 20px 16px 14px; text-align: center; }
   .sig .n { font: 700 54px/1 var(--round); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
   .sig .s { font-size: 15px; color: var(--ink2); margin: 6px 0 14px; }
+  .pill { position: relative; overflow: hidden; transition: transform .3s var(--spring); } .pill:active { transform: scale(.94); }
+  .pill::before { content: ""; position: absolute; inset: 0; background: var(--green); opacity: .34; transform: scaleX(var(--p, 0)); transform-origin: 0 50%; transition: transform 1s linear; }
+  .pill span { position: relative; }
   .pill { flex: none; min-width: 86px; min-height: 36px; padding: 0 16px; border-radius: 100px; font-size: 15px; font-weight: 600; background: var(--fill); color: var(--green-ink); }
   .pill:disabled { color: var(--ink2); }
   .verdict { margin-top: 12px; padding: 16px; border-radius: 22px; }
@@ -128,8 +152,8 @@
   .verdict p { margin: 0; font-size: 15px; color: var(--ink2); }
   .toast { position: fixed; z-index: 9; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 96px); transform: translate(-50%, 12px); padding: 11px 18px; border-radius: 100px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 600; opacity: 0; pointer-events: none; transition: .2s; white-space: nowrap; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
-  @media (max-width: 350px) { .watts { font-size: 48px; } .tile .v { font-size: 25px; } .tabs button { width: 88px; } }
-  @media (prefers-reduced-motion: reduce) { .spark { display: none; } .dot.live, dialog[open] { animation: none; } .ring .prog, .nav, .toast { transition: none; } }
+  @media (max-width: 350px) { .watts { font-size: 62px; } .watts.word { font-size: 38px; } .v { font-size: 27px; } .tabs button, .tabs .thumb { width: 88px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -137,31 +161,25 @@
 <main>
   <section id="v-today">
     <div class="title"><h1>Hearthline</h1><span class="status" role="status"><i class="dot" id="dot"></i><span id="stat">Connecting</span></span></div>
-    <div class="card hero">
-      <div class="ring-wrap">
-        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
-          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4ea66"/><stop offset="1" stop-color="#4f9a1f"/></linearGradient></defs>
-          <g transform="rotate(-90 100 100)"><circle class="track" cx="100" cy="100" r="86"/><circle class="prog zero" id="prog" cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="0 100"/><circle class="spark" id="spark" cx="100" cy="100" r="86" pathLength="100" hidden/></g>
-        </svg>
-        <div class="ring-in"><div class="watts none" id="wattsBox"><span id="watts">0</span><small>W</small></div><div class="under" id="under">Using now</div></div>
-      </div>
-      <div class="cap" id="cap"></div>
+    <button class="hero" id="hero" aria-label="Power now. Tap to switch between watts and pesos.">
+      <canvas id="dial" aria-hidden="true"></canvas>
+      <span class="hero-in"><span class="lead" id="lead">Using now</span><span class="watts word" id="wattsBox"><span id="watts">Hello</span><small id="unit">W</small></span><span class="under dim" id="under"></span></span>
+    </button>
+    <button class="note" id="note" hidden style="margin:0 0 12px"><span><b id="noteT"></b><span id="noteS"></span></span><svg class="chev" id="noteC" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button>
+    <div class="card money">
+      <div class="top"><div><div class="k">Today</div><div class="v" id="day">–</div></div><div><div class="k">By midnight</div><div class="v g" id="pace">–</div></div></div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="s" id="dayS"></div>
     </div>
-    <button class="note" id="note" hidden><span><b id="noteT"></b><span id="noteS"></span></span><svg class="chev" id="noteC" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button>
     <div class="duo">
-      <div class="card tile"><div class="k">Today</div><div class="v" id="day">–</div><div class="s" id="dayS"></div></div>
-      <div class="card tile"><div class="k">By midnight</div><div class="v g" id="pace">–</div><div class="s" id="paceS"></div></div>
-    </div>
-    <h2>Your power</h2>
-    <div class="card list">
-      <div class="row"><div>Voltage<span class="sub">Normal is 207 to 253 V</span></div><div class="r" id="volt"></div></div>
-      <div class="row"><div>Leakage<span class="sub">Normal is under 5 mA</span></div><div class="r" id="leak"></div></div>
+      <div class="card tile"><div class="k">Voltage</div><div class="n" id="voltN"></div><div class="gauge" id="voltG"><b style="left:27%;right:27%"></b><i></i></div><span class="st" id="voltS"></span></div>
+      <div class="card tile"><div class="k">Leakage</div><div class="n" id="leakN"></div><div class="gauge" id="leakG"><b style="left:0;right:50%"></b><i></i></div><span class="st" id="leakS"></span></div>
     </div>
   </section>
 
   <section id="v-history" hidden>
     <div class="title"><h1>History</h1></div>
-    <div class="seg" role="tablist"><button role="tab" id="segD" aria-selected="true">Today</button><button role="tab" id="segW" aria-selected="false">7 days</button></div>
+    <div class="seg" role="tablist"><span class="thumb" id="segT"></span><button role="tab" id="segD" aria-selected="true">Today</button><button role="tab" id="segW" aria-selected="false">7 days</button></div>
     <div class="card chart"><div class="big" id="chB">–</div><div class="s" id="chS"></div><div id="chart"></div></div>
     <h2>Where it goes</h2>
     <div class="card list">
@@ -191,7 +209,7 @@
   </section>
 </main>
 
-<nav class="tabs" aria-label="Sections">
+<nav class="tabs" aria-label="Sections"><span class="thumb" id="tabT"></span>
   <button data-v="today" aria-current="page"><svg viewBox="0 0 24 24"><path d="M13.2 2.8 5 13.6h6.2l-.7 7.6L19 10.2h-6.3z"/></svg>Today</button>
   <button data-v="history"><svg viewBox="0 0 24 24"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg>History</button>
   <button data-v="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Settings</button>
@@ -224,7 +242,7 @@
   var hk = (location.hash.match(/k=([a-f0-9]{32,})/i) || [])[1];
   if (hk) { store.set("hl_key", hk); history.replaceState(null, "", location.pathname); }
   var KEY = store.get("hl_key") || "", RATE = num(store.get("hl_rate"));
-  var live = null, loaded = false, today = [], monthFirst = null, week = null, err = null, view = "today", span = "day";
+  var live = null, loaded = false, today = [], monthFirst = null, week = null, err = null, view = "today", span = "day", asPeso = store.get("hl_peso") === "1", fresh = true, scrub = null;
 
   function num(v) { var n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return n > 0 ? n : null; }
   function has(o, k) { return !!o && typeof o[k] === "number" && isFinite(o[k]); }
@@ -239,6 +257,61 @@
     $(id).innerHTML = n === null ? "" : '<span class="n">' + n + (unit ? "<small>" + unit + "</small>" : "") + "</span>";
     if (state) { var s = document.createElement("span"); s.className = n === null ? "" : "st " + (cls || ""); s.textContent = state; $(id).appendChild(s); }
   }
+
+  // ---------- motion ----------
+  var calm = matchMedia("(prefers-reduced-motion: reduce)"), night = matchMedia("(prefers-color-scheme: dark)");
+  var tw = {};
+  function roll(id, to, f) { // numbers count to their new value
+    var t = tw[id] || (tw[id] = {}); t.f = f;
+    if (t.to === to) { if (!t.run) set(id, f(to)); return; }
+    var from = t.to == null ? 0 : t.now, t0 = performance.now(); t.to = to;
+    if (calm.matches || document.hidden) { t.now = to; set(id, f(to)); return; }
+    var me = t.run = {}; (function step(n) {
+      if (t.run !== me) return; var p = Math.min(1, Math.max(0, (n - t0) / 850)), e = 1 - Math.pow(1 - p, 4);
+      t.now = from + (to - from) * e; set(id, t.f(t.now)); if (p < 1) requestAnimationFrame(step); else t.run = null;
+    })(t0);
+  }
+  function still(id, text) { var t = tw[id]; if (t) { t.run = null; t.to = null; t.now = 0; } set(id, text); }
+
+  // The dial: 108 ticks. Lit ticks = share of today's peak. Ripple speed = watts. One pulse per report from the box.
+  var dial = (function () {
+    var cv = $("dial"), g = cv.getContext("2d"), N = 108, S = 0, born = null, last = 0, phase = 0, level = 0, power = 0, heat = 0, wake = 0, pulses = [], taps = [];
+    var goal = { level: 0, power: 0, awake: 0, alert: 0 }, tone = [125, 194, 66];
+    function size() { var r = cv.getBoundingClientRect(), d = Math.min(3, window.devicePixelRatio || 1); if (r.width) { S = r.width; cv.width = cv.height = Math.round(S * d); g.setTransform(d, 0, 0, d, 0, 0); } }
+    function mix(a, b, t) { return [0, 1, 2].map(function (i) { return a[i] + (b[i] - a[i]) * t; }); }
+    function rgba(c, a) { return "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + a.toFixed(3) + ")"; }
+    function paint(now) {
+      if (!S) size(); if (!S) return; if (born === null) born = now;
+      var dt = Math.min(.05, (now - last) / 1000 || 0); last = now; var k = calm.matches ? 1 : 1 - Math.exp(-dt * 3.2);
+      level += (goal.level - level) * k; power += (goal.power - power) * k; wake += (goal.awake - wake) * k; heat += (goal.alert - heat) * k;
+      phase += dt * (.55 + power * 4.6) * (.25 + .75 * wake);
+      var dark = night.matches, c = S / 2, R = S * .352, U = S / 430, age = calm.matches ? 9 : (now - born) / 1000;
+      var hot = heat > 1 ? mix([255, 159, 10], [255, 59, 48], heat - 1) : mix([125, 194, 66], [255, 159, 10], heat), lime = mix([190, 240, 104], hot, Math.min(1, heat)), deep = mix(dark ? [96, 178, 44] : [70, 146, 26], hot, Math.min(1, heat)), rest = dark ? [120, 122, 130] : [150, 156, 166];
+      g.clearRect(0, 0, S, S);
+      var breathe = calm.matches ? .5 : .5 + .5 * Math.sin(phase * .9), a0 = (dark ? .30 : .19) * wake * (.55 + .3 * breathe + .35 * power), gl = g.createRadialGradient(c, c, R * .25, c, c, S * .5);
+      gl.addColorStop(0, rgba(hot, 0)); gl.addColorStop(.55, rgba(hot, a0)); gl.addColorStop(1, rgba(hot, 0)); g.fillStyle = gl; g.fillRect(0, 0, S, S);
+      pulses = pulses.filter(function (p) { return now - p < 1700; }); taps = taps.filter(function (p) { return now - p < 900; });
+      g.lineCap = "round";
+      for (var i = 0; i < N; i++) {
+        var u = i / N, th = u * 2 * Math.PI, ang = th - Math.PI / 2, intro = Math.min(1, Math.max(0, (age - u * .75) / .5)); if (intro <= 0) continue; intro = 1 - Math.pow(1 - intro, 3);
+        var wave = .5 + .26 * Math.sin(3 * th - phase * 1.7) + .16 * Math.sin(5 * th + phase * 1.15) + .08 * Math.sin(8 * th - phase * 2.3);
+        var on = level < .004 ? 0 : Math.min(1, Math.max(0, (level * N - i) + .5)), shine = 0;
+        pulses.forEach(function (p) { var q = (now - p) / 1450, d = q - u; if (d > 0 && d < .2 && q < 1.2) shine = Math.max(shine, Math.pow(1 - d / .2, 1.6)); });
+        taps.forEach(function (p) { var q = (now - p) / 900; shine = Math.max(shine, Math.sin(Math.PI * q) * .8); });
+        if (calm.matches) shine = 0;
+        var len = (9 + wave * (7 + 15 * power) * (.3 + .7 * wake) + on * (7 + 9 * power) + shine * 13) * U * intro, inR = R + (1 - intro) * 12 * U;
+        var col = on > 0 ? mix(rest, mix(lime, deep, u / Math.max(.25, level)), on) : rest, al = on > 0 ? .42 + .58 * on : (dark ? .3 : .34) + wave * .16;
+        if (shine > 0) { col = mix(col, dark ? [214, 255, 150] : hot, shine); al = al + (1 - al) * shine; }
+        g.strokeStyle = rgba(col, al * (.45 + .55 * wake) * intro); g.lineWidth = (3.5 + on * .7 + shine * .9) * U; g.beginPath();
+        g.moveTo(c + Math.cos(ang) * inR, c + Math.sin(ang) * inR); g.lineTo(c + Math.cos(ang) * (inR + len), c + Math.sin(ang) * (inR + len)); g.stroke();
+      }
+    }
+    var going = false;
+    function loop(n) { if (view !== "today" || document.hidden) { going = false; return; } paint(n); if (calm.matches) { going = false; return; } requestAnimationFrame(loop); }
+    function go() { if (!going) { going = true; last = performance.now(); requestAnimationFrame(loop); } }
+    window.addEventListener("resize", function () { S = 0; go(); }); calm.addEventListener("change", go); night.addEventListener("change", go);
+    return { go: go, set: function (o) { goal = o; if (calm.matches) go(); }, pulse: function () { if (view === "today" && !document.hidden) pulses.push(performance.now()); }, tap: function () { taps.push(performance.now()); } };
+  })();
 
   // ---------- data ----------
   function get(path, q) {
@@ -263,7 +336,7 @@
     });
   }
   function fail(e) { if (e.message !== "stale") { err = e; render(); } }
-  function loadLive() { return get("live").then(function (d) { live = d; loaded = true; err = null; sample(d); render(); }).catch(fail); }
+  function loadLive() { return get("live").then(function (d) { if (live && d && d.ts !== live.ts) dial.pulse(); live = d; loaded = true; err = null; sample(d); render(); }).catch(fail); }
   function loadToday() { return range(dayStart()).then(function (a) { today = a; render(); }).catch(fail); }
   function loadMonth() { return firstReading(monthStart()).then(function (p) { monthFirst = p; render(); }).catch(fail); }
   function loadWeek() {
@@ -279,6 +352,14 @@
   function used(a, b) { return has(a, "kwh") && has(b, "kwh") && b.kwh >= a.kwh ? b.kwh - a.kwh : null; }
   function online() { return has(live, "ts") && Date.now() - live.ts <= OFFLINE_MS; }
 
+  function gauge(id, val, unit, dec, pos, text, cls, empty) {
+    var n = $(id + "N"), none = val === null; n.className = none ? "n word" : "n";
+    if (none) { delete tw[id + "X"]; n.textContent = empty; }
+    else { if (!$(id + "X")) n.innerHTML = '<span id="' + id + 'X"></span><small>' + unit + "</small>"; roll(id + "X", val, function (x) { return fmt(x, dec); }); }
+    $(id + "G").className = "gauge" + (none ? " none" : cls === "ok" ? "" : " " + cls); $(id + "G").lastElementChild.style.left = Math.max(3, Math.min(97, pos)) + "%";
+    set(id + "S", text); $(id + "S").className = "st " + (none ? "" : cls); $(id + "S").style.cssText = none ? "font-weight:400;color:var(--ink2)" : "";
+  }
+
   // ---------- render ----------
   function render() {
     var on = online(), dot = $("dot"), st;
@@ -290,35 +371,37 @@
     set("stat", st);
 
     var w = on && has(live, "w") ? live.w : null, peak = today.reduce(function (m, p) { return has(p, "w") && p.w > m ? p.w : m; }, 0);
-    set("watts", w === null ? "–" : fmt(w)); $("wattsBox").classList.toggle("none", w === null);
-    set("under", w === null ? "Using now" : RATE ? peso(w / 1000 * RATE, 2) + " an hour" : "Using now");
-    var top = Math.max(peak, w || 0, 500), pct = w ? Math.min(100, w / top * 100) : 0;
-    $("prog").setAttribute("stroke-dasharray", pct.toFixed(1) + " 100"); $("prog").classList.toggle("zero", !pct);
-    if (pct) { $("spark").removeAttribute("hidden"); $("spark").style.animationDuration = Math.max(1.1, 7 - w / 300).toFixed(2) + "s"; } else $("spark").setAttribute("hidden", "");
-    set("cap", w === null ? "" : peak >= 500 ? "A full ring is today's peak, " + fmt(peak) + " W" : "A full ring is 500 W");
+    var leak = on && has(live, "leak_ma") ? live.leak_ma : null;
+    dial.set({ level: w ? Math.min(1, w / Math.max(peak, w, 500)) : 0, power: w ? Math.min(1, Math.sqrt(w / 3200)) : on ? .06 : 0, awake: on ? 1 : 0, alert: leak === null ? 0 : leak >= 30 ? 2 : leak >= 5 ? 1 : 0 });
+    var word = w === null, inPeso = asPeso && RATE; $("wattsBox").classList.toggle("word", word); $("under").classList.toggle("dim", word);
+    if (word) {
+      set("lead", ""); still("watts", !KEY ? "Hello" : on ? "Ready" : has(live, "ts") ? "Offline" : loaded ? "Waiting" : err ? "No internet" : "Hello");
+      set("under", !KEY ? "Link your box to begin" : on ? "Connect the power meter to see your watts" : has(live, "ts") ? "Last heard from at " + clock(live.ts) : loaded ? "Plug in your box" : err ? "It keeps trying" : "Finding your box");
+    } else {
+      set("lead", inPeso ? "Costing you" : "Using now"); set("unit", inPeso ? "/hr" : "W");
+      if (inPeso) roll("watts", w / 1000 * RATE, function (n) { return peso(n, 2); }); else roll("watts", w, function (n) { return fmt(n); });
+      set("under", inPeso ? fmt(w) + " W" : RATE ? peso(w / 1000 * RATE, 2) + " an hour" : peak >= 500 ? "Today's peak was " + fmt(peak) + " W" : "Right now");
+    }
 
     // One card, only when something needs doing
     var t = "", s = "", go = null;
     if (!KEY) { t = "Link your box"; s = "Paste your box key in Settings."; go = "settings"; }
-    else if (has(live, "ts") && !on) { t = "Your box is offline"; s = "Last heard from at " + clock(live.ts) + ". Check its power and your Wi-Fi."; }
-    else if (err && !live) { t = "Can't reach Hearthline"; s = "Check your internet connection. It keeps trying."; }
-    else if (loaded && !live) { t = "Waiting for your box"; s = "Plug it in and it shows up here."; }
-    else if (on && !has(live, "w")) { t = "Power meter not connected"; s = "Your box is online. Power and pesos start once the meter is wired in."; }
-    else if (on && !RATE) { t = "Add your electricity rate"; s = "See your power use in pesos."; go = "settings"; }
+    else if (has(live, "ts") && !on) { t = "Your box stopped reporting"; s = "Check that it has power and your Wi-Fi is on."; }
+    else if (leak !== null && leak >= 5) { t = leak >= 30 ? "Dangerous leak" : "Possible leak"; s = fmt(leak, 1) + " mA is escaping your wiring. " + (leak >= 30 ? "Call an electrician now." : "Have an electrician check it soon."); }
+    else if (on && w !== null && !RATE) { t = "Add your electricity rate"; s = "See your power use in pesos."; go = "settings"; }
     $("note").hidden = !t; set("noteT", t); set("noteS", s); $("note").onclick = go ? function () { show(go); } : null;
     $("note").disabled = !go; $("noteC").style.display = go ? "" : "none";
 
-    var f = withKwh()[0], d = used(f, live), full = f && f.ts - dayStart() < 600000;
-    set("day", d === null ? "–" : money(d));
-    set("dayS", d === null ? "No readings yet" : (RATE ? fmt(d, 1) + " kWh since " : "Since ") + (full ? "midnight" : clock(f.ts)));
-    var h = d === null ? 0 : (live.ts - f.ts) / HOUR;
-    set("pace", h >= 1 && full ? money(d / h * 24) : "–");
-    set("paceS", h >= 1 && full ? "At today's pace" : d === null ? "Needs a day of readings" : full ? "After an hour of readings" : "From tomorrow");
+    var f = withKwh()[0], d = used(f, live), full = f && f.ts - dayStart() < 600000, h = d === null ? 0 : (live.ts - f.ts) / HOUR, est = h >= 1 && full ? d / h * 24 : null;
+    var unit = RATE ? function (n) { return peso(n); } : function (n) { return fmt(n, 1) + " kWh"; }, q = RATE || 1;
+    if (d === null) still("day", "–"); else roll("day", d * q, unit);
+    if (est === null) still("pace", "–"); else roll("pace", est * q, unit);
+    $("bar").style.transform = "translateX(" + (est ? Math.min(100, d / est * 100) - 100 : -101) + "%)";
+    set("dayS", d === null ? "Starts when the power meter is connected" : (RATE ? fmt(d, 1) + " kWh since " : "Since ") + (full ? "midnight" : clock(f.ts)) + (est === null ? "" : ", at today's pace"));
 
-    if (on && has(live, "v")) reading("volt", fmt(live.v), "V", live.v < 207 ? "Low" : live.v > 253 ? "High" : "Normal", live.v < 207 || live.v > 253 ? "bad" : "ok");
-    else reading("volt", null, "", "No meter yet");
-    if (on && has(live, "leak_ma")) reading("leak", fmt(live.leak_ma, 1), "mA", live.leak_ma >= 30 ? "Danger" : live.leak_ma >= 5 ? "Watch" : "Normal", live.leak_ma >= 30 ? "bad" : live.leak_ma >= 5 ? "warn" : "ok");
-    else reading("leak", null, "", on && has(live, "leak_raw") ? "Not calibrated" : "No reading");
+    var v = on && has(live, "v") ? live.v : null, vb = v !== null && (v < 207 || v > 253);
+    gauge("volt", v, "V", 0, v === null ? 0 : (v - 180), v === null ? "207 to 253 V is normal" : v < 207 ? "Low" : v > 253 ? "High" : "Normal", vb ? "bad" : "ok", "No meter yet");
+    gauge("leak", leak, "mA", 1, leak === null ? 0 : leak < 5 ? leak * 10 : 50 + (leak - 5) * 2, leak === null ? "Under 5 mA is normal" : leak >= 30 ? "Danger" : leak >= 5 ? "Watch" : "Normal", leak >= 30 ? "bad" : leak >= 5 ? "warn" : "ok", on && has(live, "leak_raw") ? "Not calibrated" : "No reading");
 
     if (view === "history") renderHistory(d);
     set("iStat", on ? "Live" : has(live, "ts") ? "Offline since " + clock(live.ts) : st);
@@ -329,19 +412,21 @@
   }
 
   function renderHistory(d) {
+    if (touching) return; var U = RATE ? function (n) { return peso(n); } : function (n) { return fmt(n, 1) + " kWh"; }, Q = RATE || 1;
     if (span === "day") {
       var pts = today.filter(function (p) { return has(p, "w"); });
-      set("chB", d === null ? "–" : money(d)); set("chS", d === null ? "No meter readings today" : "Used so far today");
+      if (d === null) still("chB", "–"); else roll("chB", d * Q, U); set("chS", d === null ? "No meter readings today" : "Used so far today");
       dayChart(pts);
     } else {
       var v = (week || []).map(function (x, i) { var e = i === 6 ? live : x.next; return { ts: x.ts, k: used(x.first, e) }; });
       var got = v.filter(function (x) { return x.k !== null; }), sum = got.reduce(function (a, x) { return a + x.k; }, 0);
-      set("chB", got.length ? money(sum) : "–"); set("chS", got.length ? "Used in the last 7 days" : week ? "No meter readings this week" : "Loading");
+      if (got.length) roll("chB", sum * Q, U); else still("chB", "–"); set("chS", got.length ? "Used in the last 7 days" : week ? "No meter readings this week" : "Loading");
       weekChart(v);
     }
-    var m = dayStart(), night = today.filter(function (p) { return has(p, "w") && p.ts >= m + HOUR && p.ts < m + 5 * HOUR; }).map(function (p) { return p.w; }).sort(function (a, b) { return a - b; });
-    if (night.length >= 30) {
-      var b = night[Math.floor(night.length * .1)]; reading("base", fmt(b), "W");
+    if (span === "day" ? loaded : week) fresh = false;
+    var m = dayStart(), dawn = today.filter(function (p) { return has(p, "w") && p.ts >= m + HOUR && p.ts < m + 5 * HOUR; }).map(function (p) { return p.w; }).sort(function (a, b) { return a - b; });
+    if (dawn.length >= 30) {
+      var b = dawn[Math.floor(dawn.length * .1)]; reading("base", fmt(b), "W");
       set("baseS", RATE ? "Runs day and night, about " + peso(b / 1000 * 720 * RATE) + " a month" : "Runs day and night");
     } else { reading("base", "–"); set("baseS", "Measured overnight, from 1 to 5 AM"); }
     var k = used(monthFirst, live);
@@ -353,40 +438,67 @@
 
   var NO = function (W, H, t) { return '<text x="' + W / 2 + '" y="' + H / 2 + '" text-anchor="middle" style="font-size:15px">' + t + "</text>"; };
   function svg(W, H, label, inner) { return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + label + '">' + inner + "</svg>"; }
+  function smooth(P) { // monotone curve through the points
+    var n = P.length, d = "M" + P[0][0].toFixed(1) + " " + P[0][1].toFixed(1), m = [], i, s = [];
+    for (i = 0; i < n - 1; i++) s.push((P[i + 1][1] - P[i][1]) / (P[i + 1][0] - P[i][0]));
+    for (i = 0; i < n; i++) m.push(i === 0 ? s[0] : i === n - 1 ? s[n - 2] : s[i - 1] * s[i] <= 0 ? 0 : 2 * s[i - 1] * s[i] / (s[i - 1] + s[i]));
+    for (i = 0; i < n - 1; i++) { var h = (P[i + 1][0] - P[i][0]) / 3; d += "C" + [P[i][0] + h, P[i][1] + m[i] * h, P[i + 1][0] - h, P[i + 1][1] - m[i + 1] * h, P[i + 1][0], P[i + 1][1]].map(function (x) { return x.toFixed(1); }).join(" "); }
+    return d;
+  }
   function dayChart(p) {
-    var W = 340, H = 190, B = 164, T = 16, m = dayStart(), mx = p.reduce(function (a, q) { return Math.max(a, q.w); }, 100);
-    var x = function (t) { return (t - m) / DAY * W; }, y = function (v) { return B - v / mx * (B - T); }, out = "";
-    [0, 6, 12, 18].forEach(function (h) {
-      var X = h / 24 * W; out += '<path d="M' + X + " " + T + "V" + B + '" stroke="var(--hair)" stroke-width="1" stroke-dasharray="2 3"/><text x="' + (X + 3) + '" y="' + (H - 8) + '">' + (h % 12 || 12) + (h < 12 ? " AM" : " PM") + "</text>";
-    });
-    out += '<path d="M0 ' + B + "H" + W + '" stroke="var(--hair)"/>';
-    if (p.length > 1) {
-      var L = p.map(function (q) { return x(q.ts).toFixed(1) + " " + y(q.w).toFixed(1); }).join("L"), z = p[p.length - 1];
-      out += '<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--green)" stop-opacity=".42"/><stop offset="1" stop-color="var(--green)" stop-opacity=".03"/></linearGradient></defs>' +
-        '<path d="M' + x(p[0].ts).toFixed(1) + " " + B + "L" + L + "L" + x(z.ts).toFixed(1) + " " + B + 'Z" fill="url(#ag)"/><path d="M' + L + '" fill="none" stroke="var(--green-deep)" stroke-width="2.2" stroke-linejoin="round"/>' +
-        '<circle cx="' + x(z.ts).toFixed(1) + '" cy="' + y(z.w).toFixed(1) + '" r="4.5" fill="var(--green)" stroke="var(--card)" stroke-width="2.5"/><text x="' + W + '" y="10" text-anchor="end">Peak ' + fmt(mx) + " W</text>";
+    var W = 340, H = 196, B = 168, T = 20, m = dayStart(), pk = p.reduce(function (a, q) { return Math.max(a, q.w); }, 0), step = 600000, by = {}, a = fresh && !calm.matches;
+    p.forEach(function (q) { var k = Math.floor((q.ts - m) / step), b = by[k] || (by[k] = { t: 0, w: 0, n: 0 }); b.t += q.ts; b.w += q.w; b.n++; });
+    var pts = Object.keys(by).map(Number).sort(function (x, y) { return x - y; }).map(function (k) { return { ts: by[k].t / by[k].n, w: by[k].w / by[k].n }; });
+    var mx = Math.max(100, pts.reduce(function (z, q) { return Math.max(z, q.w); }, 0)), x = function (t) { return (t - m) / DAY * W; }, y = function (v) { return B - v / mx * (B - T); }, out = "";
+    [0, 6, 12, 18].forEach(function (h) { out += '<text x="' + (h / 24 * W) + '" y="' + (H - 6) + '">' + (h % 12 || 12) + (h < 12 ? " AM" : " PM") + "</text>"; });
+    out += '<path d="M0 ' + B + "H" + W + '" stroke="var(--hair)"/>'; scrub = null;
+    if (pts.length > 1) {
+      var P = pts.map(function (q) { return [x(q.ts), y(q.w)]; }), L = smooth(P), z = P[P.length - 1];
+      out += '<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--green)" stop-opacity=".46"/><stop offset="1" stop-color="var(--green)" stop-opacity="0"/></linearGradient></defs>' +
+        '<path' + (a ? ' class="fade"' : "") + ' d="' + L + "L" + z[0].toFixed(1) + " " + B + "L" + P[0][0].toFixed(1) + " " + B + 'Z" fill="url(#ag)"/><path' + (a ? ' class="draw" pathLength="1"' : "") + ' d="' + L + '" fill="none" stroke="var(--green-deep)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<g id="cur"><path id="curL" d="" stroke="var(--ink3)" stroke-width="1.2"/><circle id="curC" class="' + (a ? "fade" : "") + '" cx="' + z[0].toFixed(1) + '" cy="' + z[1].toFixed(1) + '" r="5" fill="var(--green)" stroke="var(--card)" stroke-width="2.6"/></g>';
+      scrub = function (px) {
+        if (px === null) { $("curL").setAttribute("d", ""); $("curC").setAttribute("cx", z[0]); $("curC").setAttribute("cy", z[1]); return null; }
+        var i = P.reduce(function (b, q, j) { return Math.abs(q[0] - px) < Math.abs(P[b][0] - px) ? j : b; }, 0);
+        $("curL").setAttribute("d", "M" + P[i][0] + " " + T + "V" + B); $("curC").setAttribute("cx", P[i][0]); $("curC").setAttribute("cy", P[i][1]);
+        return [fmt(pts[i].w) + " W", "Around " + clock(pts[i].ts) + (RATE ? ", " + peso(pts[i].w / 1000 * RATE, 2) + " an hour" : "")];
+      };
     } else out += NO(W, B + T, "Nothing to show yet");
-    $("chart").innerHTML = svg(W, H, "Power use through the day", out);
+    $("chart").innerHTML = svg(W, H, "Power use through the day" + (pk ? ". Peak " + fmt(pk) + " watts" : ""), out);
   }
   function weekChart(v) {
-    var W = 340, H = 190, B = 164, T = 26, mx = v.reduce(function (a, q) { return Math.max(a, q.k || 0); }, 0), s = W / 7, out = '<path d="M0 ' + B + "H" + W + '" stroke="var(--hair)"/>';
+    var W = 340, H = 196, B = 168, T = 28, mx = v.reduce(function (a, q) { return Math.max(a, q.k || 0); }, 0), s = W / 7, out = '<path d="M0 ' + B + "H" + W + '" stroke="var(--hair)"/>', a = fresh && week && !calm.matches;
     v.forEach(function (q, i) {
-      var X = i * s + s / 2, h = mx && q.k ? Math.max(4, q.k / mx * (B - T)) : 0, r = Math.min(7, h / 2);
-      if (h) out += '<path d="M' + (X - 14) + " " + B + "v" + -(h - r) + "a" + r + " " + r + " 0 0 1 " + r + " " + -r + "h" + (28 - 2 * r) + "a" + r + " " + r + " 0 0 1 " + r + " " + r + "v" + (h - r) + 'z" fill="var(--green)" opacity="' + (i === 6 ? 1 : .55) + '"/>' +
-        '<text x="' + X + '" y="' + (B - h - 6) + '" text-anchor="middle">' + (RATE ? fmt(q.k * RATE) : fmt(q.k, 1)) + "</text>";
-      out += '<text x="' + X + '" y="' + (H - 8) + '" text-anchor="middle">' + new Date(q.ts).toLocaleDateString("en-PH", { weekday: "short" }) + "</text>";
+      var X = i * s + s / 2, h = mx && q.k ? Math.max(8, q.k / mx * (B - T)) : 0;
+      if (h) out += '<rect class="b' + (a ? " grow" : "") + '" style="animation-delay:' + i * 45 + 'ms;transition:opacity .2s" x="' + (X - 15) + '" y="' + (B - h) + '" width="30" height="' + h + '" rx="8" fill="var(--green)" opacity="' + (i === 6 ? 1 : .5) + '" data-i="' + i + '"/>';
+      out += '<text x="' + X + '" y="' + (H - 6) + '" text-anchor="middle">' + new Date(q.ts).toLocaleDateString("en-PH", { weekday: "short" }) + "</text>";
     });
     if (!mx) out += NO(W, B + T, week ? "Nothing to show yet" : "Loading");
     $("chart").innerHTML = svg(W, H, "Power use per day", out);
+    scrub = !mx ? null : function (px) {
+      var i = px === null ? 6 : Math.max(0, Math.min(6, Math.floor(px / s))); $("chart").querySelectorAll(".b").forEach(function (r) { r.setAttribute("opacity", +r.dataset.i === i ? 1 : .5); });
+      if (px === null) return null; var q = v[i];
+      return [q.k === null ? "–" : money(q.k), (i === 6 ? "Today" : new Date(q.ts).toLocaleDateString("en-PH", { weekday: "long", month: "short", day: "numeric" })) + (q.k !== null && RATE ? ", " + fmt(q.k, 1) + " kWh" : "")];
+    };
   }
+  // Slide a finger along the chart to read any moment
+  var touching = false;
+  function probe(e) {
+    if (!scrub) return; var r = $("chart").getBoundingClientRect(), o = scrub(Math.max(0, Math.min(340, (e.clientX - r.left) / r.width * 340)));
+    if (o) { touching = true; still("chB", o[0]); set("chS", o[1]); }
+  }
+  function letGo() { if (touching) { touching = false; if (scrub) scrub(null); render(); } }
+  $("chart").addEventListener("pointerdown", probe);
+  $("chart").addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || touching) probe(e); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (n) { $("chart").addEventListener(n, letGo); });
 
   // ---------- sensor test ----------
   var STEPS = [
     ["off", "1. Everything off", "Cord unplugged from the wall"],
     ["fan", "2. Fan on", "One wire through the ring"],
-    ["small", "3. Small light only", "Fan unplugged, one LED bulb on"]
+    ["small", "3. Small load only (optional)", "Fan out, a phone charging or a small light"]
   ];
-  var res = {}, sig = [], rec = null; try { res = JSON.parse(store.get("hl_test") || "{}") || {}; } catch (e) { res = {}; }
+  var res = {}, sig = [], rec = null, shown = 0; try { res = JSON.parse(store.get("hl_test") || "{}") || {}; } catch (e) { res = {}; }
   function sample(d) {
     if (!has(d, "leak_raw") || (sig.length && sig[sig.length - 1].ts === d.ts)) return;
     sig.push({ ts: d.ts, v: d.leak_raw * 1000 }); if (sig.length > 60) sig.shift();
@@ -396,12 +508,17 @@
   function net(v) { return Math.sqrt(Math.max(0, v * v - res.off * res.off)); }
   function renderTest() {
     var on = online() && has(live, "leak_raw");
-    set("sigN", on ? fmt(live.leak_raw * 1000, 1) : "–"); set("sigS", on ? "Signal strength, live" : "No signal. Check that the box is live.");
+    if (on) roll("sigN", live.leak_raw * 1000, function (n) { return fmt(n, 1); }); else still("sigN", "–"); set("sigS", on ? "Signal strength, live" : "No signal. Check that the box is live.");
     var W = 320, H = 64, mx = sig.reduce(function (a, p) { return Math.max(a, p.v); }, 10);
-    $("sigC").innerHTML = sig.length > 1 ? svg(W, H, "Recent signal", '<path d="M' + sig.map(function (p, i) { return (i / (sig.length - 1) * W).toFixed(1) + " " + (H - 3 - p.v / mx * (H - 8)).toFixed(1); }).join("L") + '" fill="none" stroke="var(--green-deep)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>') : "";
+    if (sig.length > 1 && sig[sig.length - 1].ts !== shown) {
+      var n = Math.min(24, sig.length), q = sig.slice(-n), dx = W / 22, P = q.map(function (p, i) { return [W - 8 - (n - 1 - i) * dx, H - 5 - p.v / mx * (H - 14)]; }), z = P[n - 1];
+      $("sigC").innerHTML = '<div style="overflow:hidden">' + svg(W, H, "Recent signal", '<g id="sigG"><path d="' + smooth(P) + '" fill="none" stroke="var(--green-deep)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="' + z[0] + '" cy="' + z[1].toFixed(1) + '" r="5" fill="var(--green)" stroke="var(--card)" stroke-width="2.6"/></g>') + "</div>";
+      if (shown && !calm.matches) $("sigG").animate([{ transform: "translateX(" + dx + "px)" }, { transform: "none" }], { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)" });
+      shown = sig[sig.length - 1].ts;
+    } else if (sig.length < 2) $("sigC").innerHTML = "";
     STEPS.forEach(function (s) {
       var b = $("rec-" + s[0]), active = rec && rec.id === s[0];
-      set("rec-" + s[0], active ? rec.v.length + " of 5" : has(res, s[0]) ? fmt(res[s[0]], 1) : "Record"); b.disabled = !on || !!rec;
+      set("lab-" + s[0], active ? "Reading" : has(res, s[0]) ? fmt(res[s[0]], 1) : "Record"); b.style.setProperty("--p", active ? Math.min(1, (rec.v.length + 1) / 5) : 0); b.disabled = !on || !!rec;
     });
     var t, p, W0 = num($("fanW").value);
     if (!has(res, "off")) { t = "Start with everything off"; p = "This records the sensor's own background hum."; }
@@ -413,16 +530,29 @@
         var perMa = net(res.fan) / (W0 / 220 * 1000), floor = res.off / perMa;
         p += " Smallest leak it can spot: roughly " + fmt(floor, floor < 10 ? 1 : 0) + " mA. " + (floor <= 5 ? "That meets the 5 mA target." : "The target is 5 mA, so the real box needs a more sensitive ring.");
       } else p += " Enter the fan's watts to see the smallest leak it can spot.";
-      if (has(res, "small")) p += res.small > res.off * 1.3 ? " It can see the small light too." : " It can't tell the small light from the background.";
+      if (has(res, "small")) p += res.small > res.off * 1.3 ? " It can see the small load too." : " It can't tell the small load from the background.";
     }
     set("verT", t); set("verS", p);
   }
-  $("steps").innerHTML = STEPS.map(function (s) { return '<div class="row"><div>' + s[1] + '<span class="sub">' + s[2] + '</span></div><button class="pill" id="rec-' + s[0] + '" aria-label="Record: ' + s[1].slice(3) + '">Record</button></div>'; }).join("");
+  $("steps").innerHTML = STEPS.map(function (s) { return '<div class="row"><div>' + s[1] + '<span class="sub">' + s[2] + '</span></div><button class="pill" id="rec-' + s[0] + '" aria-label="Record: ' + s[1].slice(3) + '"><span id="lab-' + s[0] + '">Record</span></button></div>'; }).join("");
   STEPS.forEach(function (s) { $("rec-" + s[0]).onclick = function () { rec = { id: s[0], v: [] }; renderTest(); }; });
   $("openTest").onclick = function () { $("test").showModal(); renderTest(); loadLive(); };
-  $("closeTest").onclick = function () { $("test").close(); };
+  function lower(from) {
+    var t = $("test"); if (calm.matches) { t.close(); return; }
+    t.animate([{ transform: "translateY(" + (from || 0) + "px)" }, { transform: "translateY(100%)" }], { duration: 260, easing: "cubic-bezier(.4,0,.9,.6)" }).onfinish = function () { t.style.transform = ""; t.close(); };
+  }
+  $("closeTest").onclick = function () { lower(0); };
+  (function () { // drag the sheet down to close it
+    var h = document.querySelector(".sheet-top"), y0 = null, dy = 0, t = $("test");
+    h.onpointerdown = function (e) { if (e.target.closest("button")) return; y0 = e.clientY; dy = 0; h.setPointerCapture(e.pointerId); };
+    h.onpointermove = function (e) { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); t.style.transform = "translateY(" + dy + "px)"; };
+    h.onpointerup = h.onpointercancel = function () {
+      if (y0 === null) return; y0 = null; if (dy > 110) { lower(dy); return; }
+      if (dy && !calm.matches) t.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,1.32,.45,1)" }); t.style.transform = "";
+    };
+  })();
   $("test").onclose = function () { rec = null; };
-  $("test").onclick = function (e) { if (e.target === $("test")) $("test").close(); };
+  $("test").onclick = function (e) { var r = $("test").getBoundingClientRect(); if (e.target === $("test") && e.clientY < r.top) lower(0); };
   $("resetTest").onclick = function () { res = {}; rec = null; store.set("hl_test", "{}"); renderTest(); };
   $("fanW").value = store.get("hl_fanw") || "";
   $("fanW").oninput = function () { store.set("hl_fanw", $("fanW").value); renderTest(); };
@@ -430,15 +560,19 @@
   // ---------- navigation and settings ----------
   var NAMES = { today: "Hearthline", history: "History", settings: "Settings" };
   function bar() { $("nav").classList.toggle("on", window.scrollY > 44); }
+  var ORDER = Object.keys(NAMES);
   function show(v) {
-    view = v; Object.keys(NAMES).forEach(function (n) { $("v-" + n).hidden = n !== v; });
+    var dir = Math.sign(ORDER.indexOf(v) - ORDER.indexOf(view)); view = v; fresh = true; touching = false; Object.keys(NAMES).forEach(function (n) { $("v-" + n).hidden = n !== v; });
     document.querySelectorAll(".tabs button").forEach(function (b) { if (b.dataset.v === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     $("nav").textContent = NAMES[v]; window.scrollTo(0, 0); bar();
+    var i = ORDER.indexOf(v); $("tabT").style.transform = "translateX(" + i * 100 + "%)";
+    if (dir && !calm.matches) $("v-" + v).animate([{ opacity: 0, transform: "translateX(" + dir * 34 + "px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" });
+    dial.go();
     if (v === "history" && KEY) loadWeek(); render();
   }
   document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { show(b.dataset.v); }; });
   window.addEventListener("scroll", bar, { passive: true });
-  function pick(s) { span = s; $("segD").setAttribute("aria-selected", s === "day"); $("segW").setAttribute("aria-selected", s === "week"); render(); }
+  function pick(s) { if (s !== span) fresh = true; span = s; touching = false; $("segT").style.transform = s === "week" ? "translateX(100%)" : ""; $("segD").setAttribute("aria-selected", s === "day"); $("segW").setAttribute("aria-selected", s === "week"); render(); }
   $("segD").onclick = function () { pick("day"); }; $("segW").onclick = function () { pick("week"); };
 
   var tt; function toast(m) { set("toast", m); $("toast").classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { $("toast").classList.remove("on"); }, 1900); }
@@ -457,11 +591,12 @@
   document.querySelectorAll("main input, #fanW").forEach(function (i) { i.onkeydown = function (e) { if (e.key === "Enter") i.blur(); }; });
   $("showKey").onclick = function () { var h = $("key").classList.toggle("secret"); set("showKey", h ? "Show key" : "Hide key"); };
 
+  $("hero").onclick = function () { if (!KEY) { show("settings"); return; } dial.tap(); if (online() && has(live, "w")) { if (!RATE) { toast("Add your rate in Settings to see pesos"); return; } asPeso = !asPeso; store.set("hl_peso", asPeso ? "1" : "0"); still("watts", ""); tw.watts = null; render(); } };
   show("today"); loadAll();
   var every = function (ms, f) { setInterval(function () { if (KEY && !document.hidden) f(); }, ms); };
   every(3000, loadLive); every(60000, loadToday); every(600000, loadMonth); every(120000, function () { if (view === "history") loadWeek(); });
   setInterval(render, 15000);
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) loadAll(); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { loadAll(); dial.go(); } });
 })();
 </script>
 </body>
