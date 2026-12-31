@@ -272,7 +272,7 @@
     </div>
     <div class="card inst" id="inst" hidden><button class="row" data-g="install"><span class="chk"><img src="icon-180.png" alt=""><span>Add to your Home Screen<span class="sub">So it opens like your other apps</span></span></span></button><button class="x" id="instX" aria-label="Hide this"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
     <div id="hchk"><h2>Home check</h2>
-    <div class="trio"><button id="cWire"><span class="blob" id="cWireB"></span>Wiring<span class="sub" id="cWireS"></span></button><button id="cPow"><span class="blob" id="cPowB"></span>Power<span class="sub" id="cPowS"></span></button><button id="cBox"><span class="blob" id="cBoxB"></span>Box<span class="sub" id="cBoxS"></span></button></div></div>
+    <div class="trio"><button id="cWire"><span class="blob" id="cWireB"></span>Wiring<span class="sub" id="cWireS"></span></button><button id="cPow"><span class="blob" id="cPowB"></span>Power<span class="sub" id="cPowS"></span></button><button id="cBox"><span class="blob" id="cBoxB"></span>Beacon<span class="sub" id="cBoxS"></span></button></div></div>
   </section>
 
   <section id="v-history" hidden>
@@ -317,7 +317,7 @@
       <button class="row" data-doc="privacy"><span>Privacy</span><svg class="chev" aria-hidden="true" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button>
       <button class="row" data-doc="about"><span>About and safety</span><svg class="chev" aria-hidden="true" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button>
     </div>
-    <details class="pro card list" id="pro"><summary class="row"><span>For the installer<span class="sub">Readings, sensor test and box key</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></summary>
+    <details class="pro card list" id="pro"><summary class="row"><span>For the installer<span class="sub">Readings, sensor test and Beacon key</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></summary>
       <div class="row"><span>Power</span><span class="r" id="iW"></span></div>
       <div class="row"><span>Voltage</span><span class="r" id="iV"></span></div>
       <div class="row"><span>Leakage</span><span class="r" id="iL"></span></div>
@@ -325,10 +325,10 @@
       <div class="row"><span>Wi-Fi signal</span><span class="r" id="iWifi"></span></div>
       <div class="row"><span>Running for</span><span class="r" id="iUp"></span></div>
       <button class="row" id="openTest"><span>Sensor test<span class="sub">Check the leakage sensor with a fan</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button>
-      <div class="row"><label for="key">Box key</label><input id="key" class="secret" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste key"></div>
+      <div class="row"><label for="key">Beacon key</label><input id="key" class="secret" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste key"></div>
       <button class="row link" id="showKey">Show key</button>
     </details>
-    <div class="foot">Keep the box key private. Anyone who has it can see this home's power use.</div>
+    <div class="foot">Keep the Beacon key private. Anyone who has it can see this home's power use.</div>
     <div class="card list" style="margin-top:30px"><button class="row bad" id="forget">Remove this home from my phone</button></div>
     <div class="foot" id="ver"></div>
   </section>
@@ -367,20 +367,20 @@
 <div class="toast" id="toast" role="status"></div>
 <template id="privacy"><h2>Privacy</h2>
 <p>Updated December 31, 2026.</p>
-<h3>What the box saves</h3><p>Power use, voltage, energy used, leakage, Wi-Fi strength and how long the box has been on. The latest reading is replaced every few seconds. One reading a minute is kept as history.</p>
+<h3>What your Beacon saves</h3><p>Power use, voltage, energy used, leakage, Wi-Fi strength and how long your Beacon has been on. The latest reading is replaced every few seconds. One reading a minute is kept as history.</p>
 <h3>Why</h3><p>Only to show you your spending and warn you about problems. There are no ads and no trackers, and your readings aren't sold.</p>
-<h3>Where it's kept</h3><p>In a Google Firebase database in Singapore. It's filed under your box key, with no name or address.</p>
+<h3>Where it's kept</h3><p>In a Google Firebase database in Singapore. It's filed under your Beacon key, with no name or address.</p>
 <h3>What stays on your phone</h3><p>Your first name, your electrician's number, your bill figures, your private link and the last few readings. None of the first three are sent to us.</p>
 <h3>Who can see your readings</h3><p>Anyone who has your private link, and the people who run Hearthline. Power use can hint at when someone is home, so share the link only with people you trust.</p>
 <h3>The app page</h3><p>The app itself is delivered by GitHub, which, like any website, can see your phone's internet address when the app loads.</p>
-<h3>How long it's kept, and deleting it</h3><p>History is kept until you ask for it to be deleted. To see it, delete it or stop the box saving readings, contact the person who installed your box. Unplugging the box also stops new readings right away.</p><p>To clear your phone, go to Settings and tap Remove this home from my phone.</p></template>
+<h3>How long it's kept, and deleting it</h3><p>History is kept until you ask for it to be deleted. To see it, delete it or stop your Beacon saving readings, contact the person who installed your Beacon. Unplugging your Beacon also stops new readings right away.</p><p>To clear your phone, go to Settings and tap Remove this home from my phone.</p></template>
 <template id="about"><h2>About and safety</h2>
 <p>Hearthline watches your home's electricity and explains it in plain words.</p>
 <h3>It's a helper, not a safety device</h3><p>It can't turn your power off, and it can miss problems. It doesn't replace a proper breaker, grounding or a licensed electrician.</p>
-<h3>When it can warn you</h3><p>Only while the app is open, the box has power, and both your home and your phone have internet.</p>
+<h3>When it can warn you</h3><p>Only while the app is open, your Beacon has power, and both your home and your phone have internet.</p>
 <h3>In an emergency</h3><p>Call 911. The steps under Help are general guidance, not medical training.</p>
 <h3>The money you see</h3><p>Costs are estimates based on your last bill. Your electric company's bill is always the real one.</p>
-<h3>Need help?</h3><p>Contact the person who installed your box.</p></template>
+<h3>Need help?</h3><p>Contact the person who installed your Beacon.</p></template>
 <noscript>Hearthline needs JavaScript. Please turn it on in your browser settings.</noscript>
 
 <script>
@@ -389,7 +389,7 @@
   var DB = "https://hearthline-ph-default-rtdb.asia-southeast1.firebasedatabase.app";
   var OFFLINE_MS = 45000, DAY = 86400000, HOUR = 3600000;
   var $ = function (id) { return document.getElementById(id); };
-  var VERSION = "1.0", UA = navigator.userAgent;
+  var VERSION = "1.1", UA = navigator.userAgent;
   var IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), INAPP = /FBAN|FBAV|FB_IAB|Messenger|Instagram|Viber|Line\//i.test(UA);
   var installed = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   var DEMO = location.hash === "#demo", mem = { hl_rate: "12.5", hl_bill: "2,500", hl_bkwh: "200", hl_ok: "1" };
@@ -477,9 +477,9 @@
     leak1: { t: "There's a small electricity leak", i: "alert", tone: 1, l: "One of your appliances or wires may be faulty. Let's find it.", s: ["With dry hands and dry feet, unplug the washing machine. Hold only the plug. Wait one minute.", "Did the warning go away? Then that's the one. Leave it unplugged.", "Still there? Try the same with the water pump or heater, then the ref, then the rest. One at a time.", "Have an electrician check the faulty one, or your wires if nothing cleared it."], a: "If anything tingles when you touch it, stop and turn off the main breaker.", c: ["elec"] },
     low: { t: "Your power is weak right now", i: "bolt", tone: 1, l: "Weak power can damage anything with a motor.", s: ["Turn off the aircon and the water pump. Unplug the ref if the lights are very dim.", "Ask a neighbor if their lights are dim too.", "If theirs are too, report it to your electric company.", "If it's only your house, call an electrician."], a: "The app will show Steady again when it's safe to plug things back in.", c: ["elec"] },
     high: { t: "Your power is too strong right now", i: "bolt", tone: 1, l: "This can burn out appliances.", s: ["Unplug the TV, computer, ref and chargers.", "Turn off the aircon.", "Ask a neighbor if they notice it too, then report it to your electric company.", "If it's only your house, call an electrician."], a: "Wait until the app shows Steady before you plug things back in.", c: ["elec"] },
-    offline: { t: "The app can't see your home", i: "off", tone: 1, l: "Your electricity still works as usual. But Hearthline can't warn you about problems until it's back.", s: ["Is the power out? Then the box is off too. It comes back by itself.", "Check that your home Wi-Fi is on and working.", "Look at the Hearthline box. A small light should be on.", "Give it 10 minutes. If it's still not back, call your electrician or installer."], c: ["elec"] },
+    offline: { t: "The app can't see your home", i: "off", tone: 1, l: "Your electricity still works as usual. But Hearthline can't warn you about problems until it's back.", s: ["Is the power out? Then your Beacon is off too. It comes back by itself.", "Check that your home Wi-Fi is on and working.", "Look at your Beacon. A small light should be on.", "Give it 10 minutes. If it's still not back, call your electrician or installer."], c: ["elec"] },
     phone: { t: "Your phone has no internet", i: "off", tone: 1, l: "Your home is probably fine. Your phone just can't check.", s: ["Turn on Wi-Fi or mobile data.", "Open Hearthline again."], c: [] },
-    server: { t: "Hearthline can't answer right now", i: "off", tone: 1, l: "Your electricity still works as usual. The problem is on our side.", s: ["Wait a few minutes, then open the app again.", "Still not working after an hour? Call the person who installed your box."], c: [] },
+    server: { t: "Hearthline can't answer right now", i: "off", tone: 1, l: "Your electricity still works as usual. The problem is on our side.", s: ["Wait a few minutes, then open the app again.", "Still not working after an hour? Call the person who installed your Beacon."], c: [] },
     install: install(),
     shock: { t: "Someone got a shock", i: "bolt", tone: 2, l: "Don't touch them while they may still be touching the electricity.", s: ["Turn off the main breaker.", "Can't reach it? Push the wire or appliance away from them with something dry that isn't metal, like a wooden broom.", "Call 911.", "If they aren't breathing or moving, tell 911. Start CPR if you know how.", "Take them to a doctor even if they feel fine. A shock can hurt the inside of the body."], c: ["911"] },
     burn: { t: "Burning smell, smoke or sparks", i: "fire", tone: 2, l: "If you see fire or smoke, take everyone outside first. Then call 911.", s: ["Only a smell? With dry hands, turn off the main breaker.", "Never pour water on anything electrical.", "Leave the power off and call an electrician."], c: ["911", "elec"] },
@@ -492,7 +492,7 @@
     wire0: { t: "Wiring isn't being checked yet", i: "info", tone: 0, l: "Your installer still has to finish setting up the leak sensor.", s: ["Until then, the app can't warn you about leaks.", "If anything tingles when you touch it, turn off the main breaker and call an electrician."], c: ["elec"] },
     pow: { t: "Power supply", i: "check", tone: 0, l: "The power coming into your home is steady.", s: ["Power that's too weak or too strong can damage your ref, aircon and TV.", "If that happens, this turns orange and tells you what to do."], c: [] },
     pow0: { t: "Power supply isn't being checked yet", i: "info", tone: 0, l: "Your installer still has to connect the power meter.", s: ["After that, the app shows your spending and watches for weak or strong power."], c: [] },
-    box: { t: "Hearthline box", i: "check", tone: 0, l: "It's connected and sending updates.", s: ["Leave it plugged in and leave your Wi-Fi on.", "Don't open the box or your breaker panel. Only an electrician should."], c: [] }
+    box: { t: "Your Beacon", i: "check", tone: 0, l: "Your Beacon is the small device that watches your electricity. It's connected and sending updates.", s: ["Leave it plugged in and leave your Wi-Fi on.", "Don't open your Beacon or your breaker panel. Only an electrician should."], c: [] }
   };
   function calls(list) { // big call buttons
     return list.map(function (c, n) {
@@ -698,10 +698,10 @@
   function why() { return broken() ? "server" : err ? "phone" : "offline"; }
   function mood(on) { // the one thing she needs to know
     var w = on && has(live, "w") ? live.w : null, use = w === null ? "" : (w < 300 ? "Just sipping power" : w < 1500 ? "Humming along" : "Something big is on") + (RATE ? ", about " + peso(w / 1000 * RATE, w / 1000 * RATE < 10 ? 2 : 0) + " an hour" : "");
-    if (!KEY) return { i: "home", w: "Welcome", s: "Let's link your Hearthline box", dim: 1, act: ["Open your Hearthline link", "Your installer gives you a private link. Open it once on this phone and you're set.", "I have a box key", "settings"] };
+    if (!KEY) return { i: "home", w: "Welcome", s: "Let's link your Beacon", dim: 1, act: ["Open your Hearthline link", "Your installer gives you a private link. Open it once on this phone and you're set.", "I have a Beacon key", "settings"] };
     if (err && (!on || !loaded)) return broken() ? { i: "off", w: "Try again soon", s: "Hearthline isn't answering right now", dim: 1, g: "server" } : { i: "off", w: "No internet", s: "Check your phone's Wi-Fi or data", dim: 1, g: "phone" };
     if (!loaded) return { i: "home", w: "One moment", s: "Checking on your home", dim: 1 };
-    if (!has(live, "ts")) return { i: "plug", w: "Almost there", s: "Plug in your Hearthline box", dim: 1 };
+    if (!has(live, "ts")) return { i: "plug", w: "Almost there", s: "Plug in your Beacon", dim: 1 };
     if (!on) return { i: "off", w: "Not connected", s: "Last update " + ago(live.ts), dim: 1, g: "offline", act: ["Is the power out?", "Hearthline can't see your home right now. It may be a brownout or your Wi-Fi.", "Show me what to check", "offline", 0] };
     var k = seen.leak[0], v = seen.volt[0];
     if (k === 2) return { i: "alert", w: "Act now", s: "Electricity is leaking badly", tone: 2, g: "leak2", act: ["Someone could get a shock", "Keep everyone away from metal appliances.", "Show me what to do", "leak2", 2] };
@@ -737,7 +737,7 @@
     // Setup list, only until the meter gives its first reading
     var f = withKwh()[0], d = used(f, live), wait = !!KEY && on && w === null && d === null; $("setup").hidden = !wait; $("spend").hidden = $("hchk").hidden = !KEY || wait;
     if (wait) {
-      var L = [["Box connected", "Done", 1], ["Power meter", "Your electrician connects this", 0], ["Leak check", has(live, "leak_ma") ? "Done" : "Your installer tests this", has(live, "leak_ma")], ["Your last bill", RATE ? "Done" : "Tap to add it, so you see pesos", !!RATE, "settings"]];
+      var L = [["Beacon connected", "Done", 1], ["Power meter", "Your electrician connects this", 0], ["Leak check", has(live, "leak_ma") ? "Done" : "Your installer tests this", has(live, "leak_ma")], ["Your last bill", RATE ? "Done" : "Tap to add it, so you see pesos", !!RATE, "settings"]];
       var h = L.map(function (x, i) { var tag = x[3] && !x[2] ? "button" : "div"; return "<" + tag + ' class="row"' + (x[3] && !x[2] ? " data-set=\"bill\"" : "") + '><span class="chk"><span class="blob ' + (x[2] ? "ok" : "") + '">' + (x[2] ? icon("check") : '<b style="font:700 17px var(--round)">' + (i + 1) + "</b>") + "</span><span>" + x[0] + '<span class="sub">' + x[1] + "</span></span></span></" + tag + ">"; }).join("");
       if (was.setup !== h) { was.setup = h; $("setup").innerHTML = h; }
     }
@@ -813,7 +813,7 @@
     $("stars").hidden = !n; if (n && was.stars !== n) { was.stars = n; $("starN").innerHTML = n + star("#ff9d00"); } set("starT", n === 1 ? "A saver star this week!" : "saver stars this week!".replace(/^s/, "S"));
     $("ins").hidden = !tip; set("insT", tip);
     var bw = base();
-    if (bw === null) { set("baseT", "What does your home use while everyone's asleep?"); set("baseS", "Leave the box on overnight and find out here in the morning."); }
+    if (bw === null) { set("baseT", "What does your home use while everyone's asleep?"); set("baseS", "Leave your Beacon on overnight and find out here in the morning."); }
     else { set("baseT", "Things that never sleep cost you about " + money(near(bw / 1000 * 720, RATE ? .01 : 1)) + " a month."); set("baseS", "That's usually the ref, Wi-Fi, and anything left plugged in. Unplug the TV and chargers when you tuck in too."); }
   }
 
@@ -890,7 +890,7 @@
   function net(v) { return Math.sqrt(Math.max(0, v * v - res.off * res.off)); }
   function renderTest() {
     var on = online() && has(live, "leak_raw");
-    if (on) roll("sigN", live.leak_raw * 1000, function (n) { return fmt(n, 1); }); else still("sigN", "–"); set("sigS", on ? "Signal strength, live" : "No signal. Check that the box is live.");
+    if (on) roll("sigN", live.leak_raw * 1000, function (n) { return fmt(n, 1); }); else still("sigN", "–"); set("sigS", on ? "Signal strength, live" : "No signal. Check that your Beacon is connected.");
     var W = 320, H = 64, mx = sig.reduce(function (a, p) { return Math.max(a, p.v); }, 10);
     if (sig.length > 1 && sig[sig.length - 1].ts !== shown) {
       var n = Math.min(24, sig.length), q = sig.slice(-n), dx = W / 22, P = q.map(function (p, i) { return [W - 8 - (n - 1 - i) * dx, H - 5 - p.v / mx * (H - 14)]; }), z = P[n - 1];
@@ -910,7 +910,7 @@
       t = "The sensor works"; p = "The fan reads " + fmt(res.fan / res.off, 1) + " times the background.";
       if (W0) {
         var perMa = net(res.fan) / (W0 / 220 * 1000), floor = res.off / perMa;
-        p += " Smallest leak it can spot: roughly " + fmt(floor, floor < 10 ? 1 : 0) + " mA. " + (floor <= 5 ? "That meets the 5 mA target." : "The target is 5 mA, so the real box needs a more sensitive ring.");
+        p += " Smallest leak it can spot: roughly " + fmt(floor, floor < 10 ? 1 : 0) + " mA. " + (floor <= 5 ? "That meets the 5 mA target." : "The target is 5 mA, so the real Beacon needs a more sensitive ring.");
       } else p += " Enter the fan's watts to see the smallest leak it can spot.";
       if (has(res, "small")) p += res.small > res.off * 1.3 ? " It can see the small load too." : " It can't tell the small load from the background.";
     }
@@ -998,10 +998,10 @@
   $("key").onchange = function () {
     var t = $("key").value.trim(); if (!t) { $("key").value = KEY; if (KEY) forget(); return; }
     var k = readKey(t); if (!k) { toast("That key isn't valid"); $("key").value = KEY; return; }
-    $("key").value = k; if (k === KEY) return; link(k); loadAll(); toast("Box linked");
+    $("key").value = k; if (k === KEY) return; link(k); loadAll(); toast("Beacon linked");
   };
   function forget() {
-    ask("Remove this home?", "This clears everything Hearthline saved on this phone. The box keeps working. To come back, you'll need your private link.", "Remove", function () {
+    ask("Remove this home?", "This clears everything Hearthline saved on this phone. Your Beacon keeps working. To come back, you'll need your private link.", "Remove", function () {
       var last = store.get("hl_hash"); try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf("hl_") === 0) localStorage.removeItem(k); }); } catch (e) {}
       if (installed && last) store.set("hl_hash", last); KEY = ""; address(); location.reload();
     });
@@ -1013,7 +1013,7 @@
   var met = false; // has she already read the introduction?
   function welcome(step) {
     if (!step) met = true;
-    var fine = '<p class="fine">Your box saves power readings online so you can see them here. Power use can hint at when someone is home, so keep your link private. <button data-doc="privacy">Read the privacy policy</button></p>', logo = '<div class="globe">' + scene() + "</div>";
+    var fine = '<p class="fine">Your Beacon, the small device your installer set up, saves power readings online so you can see them here. Power use can hint at when someone is home, so keep your link private. <button data-doc="privacy">Read the privacy policy</button></p>', logo = '<div class="globe">' + scene() + "</div>";
     var why3 = [["peso", "Know your bill early", "See today's cost and what the month may come to."], ["alert", "Spot trouble", "Get warned about electricity leaks and weak power while the app is open."], ["check", "Know what to do", "Short, simple steps, and one tap to call for help."]].map(function (x) { return '<div><span class="blob ok">' + icon(x[0]) + '</span><span><b>' + x[1] + '</b><span class="t">' + x[2] + "</span></span></div>"; }).join("");
     $("wB").innerHTML = step === "link" ? logo + '<h1 id="wT">Add your home</h1><p class="lede">Paste the private link your installer sent you.</p><label class="sr" for="wK">Private link</label><input class="field" id="wK" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste your link here"><p class="oops" id="wE" role="alert"></p><div class="end"><button class="cta" id="wGo">Add my home</button><button class="cta soft" id="wBack">Back</button></div>'
       : step === "agree" ? logo + '<h1 id="wT">Your house says hi!</h1><p class="lede">One last thing before you start.</p>' + (met ? "" : '<div class="why">' + why3 + "</div>") + '<div class="end">' + fine + '<button class="cta" id="wYes">Agree and start</button><button class="cta soft" id="wNo">Don\'t link this home</button></div>'
