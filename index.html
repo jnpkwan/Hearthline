@@ -3,405 +3,465 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f3f4f6">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eceef2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hearthline">
 <title>Hearthline</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23fbfbfc'/%3E%3Cstop offset='.45' stop-color='%23c3c7cd'/%3E%3Cstop offset='.7' stop-color='%23f1f2f4'/%3E%3Cstop offset='1' stop-color='%23a9aeb5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M20 46V18M44 46V18M20 32h24' stroke='%232b2d31' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='18' r='5.5' fill='%237dc242'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <style>
   :root {
-    --page-top: #f3f4f6;
-    --page-bottom: #dfe2e6;
-    --surface: rgba(255, 255, 255, 0.74);
-    --ink: #1d1d1f;
-    --ink-2: #6e6e73;
-    --hair: rgba(60, 60, 67, 0.16);
-    --apple: #7dc242;
-    --apple-ink: #3d7a12;
-    --amber-ink: #a85a00;
-    --red-ink: #c4001a;
-    --sf: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-    --sf-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
-    --sf-rounded: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --bg: #eceef2; --card: #ffffff; --fill: rgba(118,118,128,.12); --seg: #ffffff;
+    --ink: #1d1d1f; --ink2: rgba(60,60,67,.72); --ink3: rgba(60,60,67,.36); --hair: rgba(60,60,67,.18);
+    --green: #7dc242; --green-deep: #4f9a1f; --green-ink: #3a7510; --track: #e4e7eb;
+    --amber: #9a5200; --red: #c4001a; --red-dot: #ff3b30;
+    --glass: rgba(250,251,252,.86); --glass-edge: rgba(255,255,255,.9); --shadow: 0 10px 30px rgba(20,24,32,.16);
+    --sf: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+    --round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
   }
-  * { box-sizing: border-box; }
-  html { background: var(--page-bottom); }
-  body {
-    margin: 0; min-height: 100vh; color: var(--ink);
-    font-family: var(--sf); font-size: 17px; line-height: 1.35; letter-spacing: -0.01em;
-    background: linear-gradient(180deg, var(--page-top) 0%, var(--page-bottom) 100%) fixed;
-    -webkit-font-smoothing: antialiased;
-  }
-  main { max-width: 560px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px max(40px, env(safe-area-inset-bottom)); }
+  @media (prefers-color-scheme: dark) { :root {
+    --bg: #000000; --card: #1c1c1e; --fill: rgba(118,118,128,.28); --seg: #636366;
+    --ink: #ffffff; --ink2: rgba(235,235,245,.66); --ink3: rgba(235,235,245,.32); --hair: rgba(84,84,88,.65);
+    --green: #8fd64f; --green-deep: #5fae2b; --green-ink: #a4e566; --track: #2c2c2e;
+    --amber: #ffb340; --red: #ff6961; --red-dot: #ff453a;
+    --glass: rgba(44,44,46,.86); --glass-edge: rgba(255,255,255,.12); --shadow: 0 10px 30px rgba(0,0,0,.5);
+  } }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; color: var(--ink); font: 400 17px/1.3 var(--sf); letter-spacing: -.012em; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; letter-spacing: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--green-deep); outline-offset: 2px; }
 
-  .bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px 0; }
-  .status { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: var(--ink-2);
-    padding: 6px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.6); box-shadow: inset 0 0 0 0.5px var(--hair); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: #aeb2b8; }
-  .dot.live { background: var(--apple); box-shadow: 0 0 0 3px rgba(125, 194, 66, 0.22); }
-  .dot.off { background: #ff3b30; }
-  h1 { font-family: var(--sf-display); font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin: 10px 4px 16px; }
+  .nav { position: fixed; z-index: 5; inset: 0 0 auto; height: calc(44px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top);
+    display: grid; place-items: center; font-weight: 600; background: var(--glass); -webkit-backdrop-filter: saturate(180%) blur(24px); backdrop-filter: saturate(180%) blur(24px);
+    border-bottom: .5px solid var(--hair); opacity: 0; pointer-events: none; transition: opacity .18s; }
+  .nav.on { opacity: 1; }
+  main { max-width: 600px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 118px); }
+  .title { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 4px 14px; }
+  h1 { font: 700 34px/1.12 var(--sf); letter-spacing: -.024em; margin: 0; }
+  .status { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 500; color: var(--ink2); white-space: nowrap; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink3); }
+  .dot.live { background: var(--green); animation: pulse 2.2s ease-out infinite; }
+  .dot.off { background: var(--red-dot); }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(125,194,66,.55); } 100% { box-shadow: 0 0 0 9px rgba(125,194,66,0); } }
 
-  /* Live power ring: the one memorable thing */
-  .hero { border-radius: 28px; padding: 22px 20px 20px; text-align: center;
-    background: linear-gradient(180deg, #fdfdfe 0%, #eceef1 100%);
-    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 16px 36px -24px rgba(40, 46, 56, 0.5); }
-  .ring-wrap { position: relative; width: 232px; height: 232px; margin: 2px auto 0; }
+  .card { background: var(--card); border-radius: 26px; }
+  .hero { padding: 26px 20px 20px; text-align: center; }
+  .ring-wrap { position: relative; width: min(252px, 68vw); aspect-ratio: 1; margin: 0 auto; }
   .ring { width: 100%; height: 100%; display: block; }
-  .ring circle { fill: none; stroke-width: 16; }
-  .ring .track { stroke: #e2e5e9; }
-  .ring .prog { stroke: url(#ringg); stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(125, 194, 66, 0.55));
-    transition: stroke-dasharray 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
-  .ring .spark { stroke: rgba(255, 255, 255, 0.95); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 1.2 98.8;
-    animation: flow 3s linear infinite; }
-  .ring .spark.off { display: none; }
+  .ring circle { fill: none; stroke-width: 21; }
+  .ring .track { stroke: var(--track); }
+  .ring .prog { stroke: url(#rg); stroke-linecap: round; transition: stroke-dasharray .8s cubic-bezier(.2,.8,.2,1); }
+  .ring .prog.zero { opacity: 0; }
+  .ring .spark { stroke: rgba(255,255,255,.95); stroke-width: 9; stroke-linecap: round; stroke-dasharray: .8 99.2; animation: flow 3s linear infinite; }
   @keyframes flow { to { stroke-dashoffset: -100; } }
-  .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .ring-num { font-family: var(--sf-rounded); font-size: 56px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-  .ring-num .u { font-size: 22px; font-weight: 600; color: var(--ink-2); margin-left: 3px; letter-spacing: 0; }
-  .ring-sub { margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--apple-ink); }
-  .ring-cap { font-size: 13px; color: var(--ink-2); margin: 6px 0 18px; min-height: 18px; }
-  .split { display: grid; grid-template-columns: 1fr 1fr; text-align: left; border-top: 0.5px solid var(--hair); padding-top: 16px; }
-  .split > div + div { border-left: 0.5px solid var(--hair); padding-left: 16px; }
-  .split .k { font-size: 13px; color: var(--ink-2); }
-  .split .v { font-family: var(--sf-rounded); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin: 3px 0 2px; font-variant-numeric: tabular-nums; }
-  .split .v.green { color: var(--apple-ink); }
-  .split .s { font-size: 13px; color: var(--ink-2); }
-  .dot.live { animation: pulse 2s ease-out infinite; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(125, 194, 66, 0.55); } 100% { box-shadow: 0 0 0 8px rgba(125, 194, 66, 0); } }
-  @media (prefers-reduced-motion: reduce) { .ring .spark { display: none; } .dot.live { animation: none; } .ring .prog { transition: none; } }
+  .ring-in { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
+  .watts { font: 700 58px/1 var(--round); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+  .watts small { font-size: 22px; font-weight: 600; color: var(--ink2); letter-spacing: 0; margin-left: 3px; }
+  .watts.none { color: var(--ink3); } .watts.none small { display: none; }
+  .under { margin-top: 7px; font-size: 15px; font-weight: 600; color: var(--green-ink); }
+  .cap:empty { display: none; } .cap { margin: 14px auto 0; max-width: 34ch; font-size: 13px; color: var(--ink2); }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .tile { padding: 15px 16px 16px; border-radius: 22px; }
+  .tile .k { font-size: 15px; font-weight: 600; }
+  .tile .v { font: 700 30px/1.1 var(--round); letter-spacing: -.025em; margin: 9px 0 4px; font-variant-numeric: tabular-nums; }
+  .tile .v.g { color: var(--green-ink); }
+  .tile .s { font-size: 13px; color: var(--ink2); }
 
-  .group-title { font-size: 13px; color: var(--ink-2); margin: 28px 20px 7px; }
-  .group { background: var(--surface); border-radius: 16px; overflow: hidden;
-    -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-    box-shadow: inset 0 0 0 0.5px var(--hair); }
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; min-height: 52px; position: relative; }
-  .row + .row::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 0.5px; background: var(--hair); }
-  .row .name { font-size: 17px; }
-  .row .detail { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
-  .row .right { text-align: right; flex-shrink: 0; }
-  .num { font-family: var(--sf-rounded); font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .num .unit { font-family: var(--sf); font-size: 14px; font-weight: 500; color: var(--ink-2); margin-left: 3px; }
-  .state { font-size: 13px; font-weight: 600; color: var(--ink-2); }
-  .state.ok { color: var(--apple-ink); } .state.warn { color: var(--amber-ink); } .state.bad { color: var(--red-ink); }
+  h2 { font: 700 22px/1.2 var(--sf); letter-spacing: -.02em; margin: 30px 4px 11px; }
+  .lab { font-size: 13px; color: var(--ink2); margin: 28px 16px 7px; }
+  .foot { font-size: 13px; color: var(--ink2); margin: 7px 16px 0; }
+  .list { border-radius: 22px; overflow: hidden; }
+  .row { position: relative; display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; padding: 12px 16px; text-align: left; }
+  .row + .row::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: .5px solid var(--hair); }
+  button.row:active { background: var(--fill); }
+  .row .sub { display: block; font-size: 13px; color: var(--ink2); margin-top: 2px; }
+  .row .r { text-align: right; flex: none; color: var(--ink2); }
+  .row .n { font: 600 20px/1.2 var(--round); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .row .n small { font: 500 14px var(--sf); color: var(--ink2); margin-left: 3px; }
+  .st { display: block; font-size: 13px; font-weight: 600; margin-top: 1px; }
+  .ok { color: var(--green-ink); } .warn { color: var(--amber); } .bad { color: var(--red); }
+  .chev { width: 8px; height: 13px; stroke: var(--ink3); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; margin-left: 8px; }
+  .row label { flex: none; }
+  .row input { flex: 1; min-width: 0; border: 0; background: none; text-align: right; font: inherit; color: var(--ink); padding: 4px 0; outline: none; }
+  .row input::placeholder { color: var(--ink3); }
+  .row:focus-within:has(input) { background: var(--fill); }
+  .secret { -webkit-text-security: disc; }
+  .link { color: var(--green-ink); font-weight: 500; }
 
-  .chart { padding: 16px 12px 10px 16px; }
-  .chart svg { width: 100%; height: auto; display: block; }
+  .note { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 14px 16px; border-radius: 22px; text-align: left; font-size: 15px; background: var(--card); }
+  .note:disabled { cursor: default; } .note b { color: var(--ink); display: block; font-size: 17px; font-weight: 600; margin-bottom: 2px; }
+  .note span { color: var(--ink2); }
 
-  .stack { padding: 15px 16px; }
-  .stack .big { font-family: var(--sf-rounded); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0 3px; font-variant-numeric: tabular-nums; }
-  .stack p { margin: 0; font-size: 15px; color: var(--ink-2); }
-  .stack + .stack { border-top: 0.5px solid var(--hair); margin-left: 16px; padding-left: 0; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; padding: 2px; border-radius: 100px; background: var(--fill); margin-bottom: 14px; }
+  .seg button { min-height: 34px; border-radius: 100px; font-size: 14px; font-weight: 500; }
+  .seg button[aria-selected=true] { background: var(--seg); font-weight: 600; box-shadow: 0 2px 7px rgba(0,0,0,.13); }
+  .chart { padding: 18px 16px 12px; }
+  .chart .big { font: 700 30px/1.1 var(--round); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+  .chart .s { font-size: 15px; color: var(--ink2); margin: 2px 0 14px; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { font-family: var(--sf); font-size: 12px; fill: var(--ink2); }
 
-  .banner { margin: 16px 0 0; padding: 13px 16px; border-radius: 14px; font-size: 15px; color: #5c3d00;
-    background: rgba(255, 204, 0, 0.18); box-shadow: inset 0 0 0 0.5px rgba(168, 90, 0, 0.25); }
-  .hidden { display: none; }
+  .tabs { position: fixed; z-index: 6; left: 50%; bottom: calc(env(safe-area-inset-bottom) * .5 + 14px); transform: translateX(-50%); display: flex; padding: 4px; border-radius: 100px;
+    background: var(--glass); -webkit-backdrop-filter: saturate(190%) blur(26px); backdrop-filter: saturate(190%) blur(26px); box-shadow: var(--shadow), inset 0 0 0 .5px var(--glass-edge); }
+  .tabs button { width: 98px; min-height: 54px; border-radius: 100px; display: grid; place-items: center; align-content: center; gap: 2px; font-size: 11px; font-weight: 600; letter-spacing: 0; }
+  .tabs svg { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .tabs button[aria-current=page] { color: var(--green-ink); background: var(--fill); }
 
-  .field { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; min-height: 52px; position: relative; }
-  .field + .field::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 0.5px; background: var(--hair); }
-  .field label { font-size: 17px; flex-shrink: 0; }
-  .field input { flex: 1; min-width: 0; text-align: right; border: 0; background: transparent; font: inherit; font-size: 17px; color: var(--ink-2); padding: 4px 0; }
-  .field input:focus { outline: none; color: var(--ink); }
-  .field:focus-within { background: rgba(125, 194, 66, 0.08); }
-  .save { display: block; width: 100%; margin-top: 12px; padding: 15px; border: 0; border-radius: 14px; font: inherit; font-size: 17px; font-weight: 600;
-    color: #fff; background: #5fa52a; cursor: pointer; }
-  .save:active { background: #4f8f20; }
-  .save:focus-visible, .field input:focus-visible { outline: 2px solid var(--apple-ink); outline-offset: 2px; }
-  .note { font-size: 13px; color: var(--ink-2); margin: 8px 20px 0; min-height: 18px; }
-  .note.err { color: var(--red-ink); }
-  .foot { font-size: 13px; color: var(--ink-2); margin: 7px 20px 0; }
-
-  @media (max-width: 370px) { .ring-wrap { width: 204px; height: 204px; } .ring-num { font-size: 48px; } .split .v { font-size: 26px; } h1 { font-size: 30px; } }
+  dialog { border: 0; padding: 0; color: inherit; background: var(--bg); width: 100%; max-width: 600px; max-height: none; height: calc(100dvh - 40px - env(safe-area-inset-top)); margin: auto auto 0; border-radius: 34px 34px 0 0; overflow-y: auto; overscroll-behavior: contain; }
+  dialog::backdrop { background: rgba(0,0,0,.36); }
+  dialog[open] { animation: up .34s cubic-bezier(.2,.85,.25,1); }
+  @keyframes up { from { transform: translateY(60%); } }
+  .sheet { padding: 0 16px calc(env(safe-area-inset-bottom) + 36px); }
+  .sheet-top { position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 70px 1fr 70px; align-items: center; min-height: 60px; margin: 0 -16px; padding: 0 16px; font-weight: 600; text-align: center; background: var(--bg); }
+  .sheet-top button { justify-self: end; min-height: 44px; font-weight: 600; color: var(--green-ink); }
+  .sig { padding: 20px 16px 14px; text-align: center; }
+  .sig .n { font: 700 54px/1 var(--round); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+  .sig .s { font-size: 15px; color: var(--ink2); margin: 6px 0 14px; }
+  .pill { flex: none; min-width: 86px; min-height: 36px; padding: 0 16px; border-radius: 100px; font-size: 15px; font-weight: 600; background: var(--fill); color: var(--green-ink); }
+  .pill:disabled { color: var(--ink2); }
+  .verdict { margin-top: 12px; padding: 16px; border-radius: 22px; }
+  .verdict b { display: block; margin-bottom: 4px; }
+  .verdict p { margin: 0; font-size: 15px; color: var(--ink2); }
+  .toast { position: fixed; z-index: 9; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 96px); transform: translate(-50%, 12px); padding: 11px 18px; border-radius: 100px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 600; opacity: 0; pointer-events: none; transition: .2s; white-space: nowrap; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 350px) { .watts { font-size: 48px; } .tile .v { font-size: 25px; } .tabs button { width: 88px; } }
+  @media (prefers-reduced-motion: reduce) { .spark { display: none; } .dot.live, dialog[open] { animation: none; } .ring .prog, .nav, .toast { transition: none; } }
 </style>
 </head>
 <body>
+<div class="nav" id="nav" aria-hidden="true"></div>
 <main>
-  <div class="bar">
-    <span></span>
-    <span class="status"><span class="dot" id="dot"></span><span id="statusText">Connecting…</span></span>
-  </div>
-  <h1>Hearthline</h1>
-
-  <section class="hero">
-    <div class="ring-wrap">
-      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
-        <defs><linearGradient id="ringg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9ee6b"/><stop offset="1" stop-color="#4f9a1f"/></linearGradient></defs>
-        <circle class="track" cx="100" cy="100" r="84"/>
-        <circle class="prog" id="ringProg" cx="100" cy="100" r="84" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/>
-        <circle class="spark off" id="ringSpark" cx="100" cy="100" r="84" pathLength="100" transform="rotate(-90 100 100)"/>
-      </svg>
-      <div class="ring-center" aria-live="polite">
-        <div class="ring-num"><span id="watts">—</span><span class="u">W</span></div>
-        <div class="ring-sub" id="wattsCost">Using now</div>
+  <section id="v-today">
+    <div class="title"><h1>Hearthline</h1><span class="status" role="status"><i class="dot" id="dot"></i><span id="stat">Connecting</span></span></div>
+    <div class="card hero">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4ea66"/><stop offset="1" stop-color="#4f9a1f"/></linearGradient></defs>
+          <g transform="rotate(-90 100 100)"><circle class="track" cx="100" cy="100" r="86"/><circle class="prog zero" id="prog" cx="100" cy="100" r="86" pathLength="100" stroke-dasharray="0 100"/><circle class="spark" id="spark" cx="100" cy="100" r="86" pathLength="100" hidden/></g>
+        </svg>
+        <div class="ring-in"><div class="watts none" id="wattsBox"><span id="watts">0</span><small>W</small></div><div class="under" id="under">Using now</div></div>
       </div>
+      <div class="cap" id="cap"></div>
     </div>
-    <div class="ring-cap" id="ringCap">&nbsp;</div>
-    <div class="split">
-      <div><div class="k">Today so far</div><div class="v" id="pesoToday">—</div><div class="s" id="kwhToday">Waiting for the first reading</div></div>
-      <div><div class="k">On pace for</div><div class="v green" id="pace">—</div><div class="s" id="paceSub">by midnight</div></div>
+    <button class="note" id="note" hidden><span><b id="noteT"></b><span id="noteS"></span></span><svg class="chev" id="noteC" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button>
+    <div class="duo">
+      <div class="card tile"><div class="k">Today</div><div class="v" id="day">–</div><div class="s" id="dayS"></div></div>
+      <div class="card tile"><div class="k">By midnight</div><div class="v g" id="pace">–</div><div class="s" id="paceS"></div></div>
+    </div>
+    <h2>Your power</h2>
+    <div class="card list">
+      <div class="row"><div>Voltage<span class="sub">Normal is 207 to 253 V</span></div><div class="r" id="volt"></div></div>
+      <div class="row"><div>Leakage<span class="sub">Normal is under 5 mA</span></div><div class="r" id="leak"></div></div>
     </div>
   </section>
 
-  <div class="banner hidden" id="banner"></div>
+  <section id="v-history" hidden>
+    <div class="title"><h1>History</h1></div>
+    <div class="seg" role="tablist"><button role="tab" id="segD" aria-selected="true">Today</button><button role="tab" id="segW" aria-selected="false">7 days</button></div>
+    <div class="card chart"><div class="big" id="chB">–</div><div class="s" id="chS"></div><div id="chart"></div></div>
+    <h2>Where it goes</h2>
+    <div class="card list">
+      <div class="row"><div>Always-on load<span class="sub" id="baseS"></span></div><div class="r" id="base"></div></div>
+      <div class="row"><div>This month<span class="sub" id="monS"></span></div><div class="r" id="mon"></div></div>
+    </div>
+  </section>
 
-  <div class="group-title">Right now</div>
-  <div class="group">
-    <div class="row">
-      <div><div class="name">Voltage</div><div class="detail">Normal is 207–253 V</div></div>
-      <div class="right"><div class="num"><span id="volts">—</span><span class="unit">V</span></div><div class="state" id="voltsTag">&nbsp;</div></div>
+  <section id="v-settings" hidden>
+    <div class="title"><h1>Settings</h1></div>
+    <div class="lab">Electricity rate</div>
+    <div class="card list"><div class="row"><label for="rate">Pesos per kWh</label><input id="rate" type="text" inputmode="decimal" autocomplete="off" placeholder="12.50"></div></div>
+    <div class="foot">It's on your Socoteco bill. Hearthline uses it to turn power into pesos.</div>
+    <div class="lab">Your box</div>
+    <div class="card list">
+      <div class="row"><span>Status</span><span class="r" id="iStat"></span></div>
+      <div class="row"><span>Wi-Fi signal</span><span class="r" id="iWifi"></span></div>
+      <div class="row"><span>Running for</span><span class="r" id="iUp"></span></div>
+      <button class="row" id="openTest"><span>Sensor test<span class="sub">Check the leakage sensor with a fan</span></span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button>
     </div>
-    <div class="row">
-      <div><div class="name">Leakage</div><div class="detail">Safe is under 5 mA</div></div>
-      <div class="right"><div class="num"><span id="leak">—</span><span class="unit">mA</span></div><div class="state" id="leakTag">&nbsp;</div></div>
+    <div class="lab">Box key</div>
+    <div class="card list">
+      <div class="row"><label for="key">Key</label><input id="key" class="secret" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste key"></div>
+      <button class="row link" id="showKey">Show key</button>
     </div>
-  </div>
-
-  <div class="group-title">Power today</div>
-  <div class="group"><div class="chart" id="chart"></div></div>
-
-  <div class="group-title">Where it goes</div>
-  <div class="group">
-    <div class="stack">
-      <div class="name">Always-on load</div>
-      <div class="big" id="baseW">—</div>
-      <p id="baseNote">Measured between 1 and 5 AM.</p>
-    </div>
-    <div class="stack">
-      <div class="name">This month</div>
-      <div class="big" id="monthPeso">—</div>
-      <p id="monthNote">Since this box started recording.</p>
-    </div>
-  </div>
-
-  <div class="group-title">Settings</div>
-  <div class="group">
-    <div class="field">
-      <label for="rateIn">Rate per kWh</label>
-      <input id="rateIn" type="number" inputmode="decimal" step="0.01" min="0" placeholder="₱ from your bill">
-    </div>
-    <div class="field">
-      <label for="keyIn">Box key</label>
-      <input id="keyIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste key">
-    </div>
-  </div>
-  <button class="save" id="saveBtn" type="button">Save settings</button>
-  <div class="note" id="saveNote"></div>
-  <div class="foot">Your rate is on your Socoteco bill, listed as the rate per kWh.</div>
+    <div class="foot">Anyone with this key can see your home's power use.</div>
+  </section>
 </main>
+
+<nav class="tabs" aria-label="Sections">
+  <button data-v="today" aria-current="page"><svg viewBox="0 0 24 24"><path d="M13.2 2.8 5 13.6h6.2l-.7 7.6L19 10.2h-6.3z"/></svg>Today</button>
+  <button data-v="history"><svg viewBox="0 0 24 24"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg>History</button>
+  <button data-v="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Settings</button>
+</nav>
+
+<dialog id="test" aria-labelledby="testT"><div class="sheet">
+  <div class="sheet-top"><span></span><span id="testT">Sensor test</span><button id="closeTest">Done</button></div>
+  <div class="card sig"><div class="n" id="sigN">–</div><div class="s" id="sigS">Signal strength</div><div id="sigC"></div></div>
+  <div class="foot">Set up each step, wait 10 seconds, then tap Record. Each one takes about 30 seconds.</div>
+  <div class="lab">Steps</div>
+  <div class="card list" id="steps"></div>
+  <div class="lab">Fan power</div>
+  <div class="card list"><div class="row"><label for="fanW">Watts on the fan's label</label><input id="fanW" type="text" inputmode="decimal" autocomplete="off" placeholder="55"></div></div>
+  <div class="card verdict"><b id="verT"></b><p id="verS"></p></div>
+  <div class="card list" style="margin-top:28px"><button class="row bad" id="resetTest">Clear results</button></div>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 (function () {
   "use strict";
   var DB = "https://hearthline-ph-default-rtdb.asia-southeast1.firebasedatabase.app";
-  var OFFLINE_AFTER_MS = 45000;
+  var OFFLINE_MS = 45000, DAY = 86400000, HOUR = 3600000;
+  var $ = function (id) { return document.getElementById(id); };
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
-
   // The box key comes from the link (#k=...) the first time, then is remembered.
-  var hashKey = (location.hash.match(/k=([a-f0-9]{32,})/i) || [])[1];
-  if (hashKey) { store.set("hl_key", hashKey); history.replaceState(null, "", location.pathname); }
-  var KEY = store.get("hl_key") || "";
-  var RATE = parseFloat(store.get("hl_rate"));
-  if (!(RATE > 0)) RATE = null;
+  var hk = (location.hash.match(/k=([a-f0-9]{32,})/i) || [])[1];
+  if (hk) { store.set("hl_key", hk); history.replaceState(null, "", location.pathname); }
+  var KEY = store.get("hl_key") || "", RATE = num(store.get("hl_rate"));
+  var live = null, loaded = false, today = [], monthFirst = null, week = null, err = null, view = "today", span = "day";
 
-  var $ = function (id) { return document.getElementById(id); };
-  var live = null, today = [], monthFirst = null, lastError = null;
-
-  function peso(n) { return "₱" + n.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
-  function pesoWhole(n) { return "₱" + Math.round(n).toLocaleString("en-PH"); }
-  function fmt(n, d) { return n.toLocaleString("en-PH", { minimumFractionDigits: d, maximumFractionDigits: d }); }
-  function has(o, k) { return o && typeof o[k] === "number" && isFinite(o[k]); }
-  function midnight() { var d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
-  function monthStart() { var d = new Date(); d.setDate(1); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function num(v) { var n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return n > 0 ? n : null; }
+  function has(o, k) { return !!o && typeof o[k] === "number" && isFinite(o[k]); }
+  function fmt(n, d) { return n.toLocaleString("en-PH", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function peso(n, d) { return "₱" + fmt(n, d); }
+  function money(kwh) { return RATE ? peso(kwh * RATE) : fmt(kwh, 1) + " kWh"; }
+  function dayStart(back) { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - (back || 0)); return d.getTime(); }
+  function monthStart() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1).getTime(); }
   function clock(ms) { return new Date(ms).toLocaleTimeString("en-PH", { hour: "numeric", minute: "2-digit" }); }
-
-  function url(path, params) {
-    var q = params ? "?" + Object.keys(params).map(function (k) {
-      return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
-    }).join("&") : "";
-    return DB + "/devices/" + KEY + "/" + path + ".json" + q;
+  function set(id, t) { var e = $(id); if (e.textContent !== t) e.textContent = t; }
+  function reading(id, n, unit, state, cls) {
+    $(id).innerHTML = n === null ? "" : '<span class="n">' + n + (unit ? "<small>" + unit + "</small>" : "") + "</span>";
+    if (state) { var s = document.createElement("span"); s.className = n === null ? "" : "st " + (cls || ""); s.textContent = state; $(id).appendChild(s); }
   }
-  function get(path, params) {
-    return fetch(url(path, params), { cache: "no-store" }).then(function (r) {
+
+  // ---------- data ----------
+  function get(path, q) {
+    var k = KEY, qs = q ? "?" + Object.keys(q).map(function (x) { return x + "=" + encodeURIComponent(q[x]); }).join("&") : "";
+    return fetch(DB + "/devices/" + k + "/" + path + ".json" + qs, { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
+    }).then(function (d) { if (k !== KEY) throw new Error("stale"); return d; });
+  }
+  function sorted(o) {
+    return Object.keys(o || {}).map(function (k) { return o[k]; }).filter(function (p) { return has(p, "ts"); }).sort(function (a, b) { return a.ts - b.ts; });
+  }
+  function range(from, to, n) {
+    var q = { orderBy: '"ts"', startAt: from }; if (to) q.endAt = to; if (n) q.limitToFirst = n;
+    return get("history", q).then(sorted);
+  }
+  // First point in a period that has a meter reading. Early points may not have one.
+  function firstReading(from, to) {
+    return range(from, to, 1).then(function (a) {
+      if (!a.length || has(a[0], "kwh")) return a[0] || null;
+      return range(from, to, 1500).then(function (b) { return b.filter(function (p) { return has(p, "kwh"); })[0] || null; });
     });
   }
-  function toSortedArray(obj) {
-    if (!obj) return [];
-    return Object.keys(obj).map(function (k) { return obj[k]; })
-      .filter(function (p) { return has(p, "ts"); })
-      .sort(function (a, b) { return a.ts - b.ts; });
+  function fail(e) { if (e.message !== "stale") { err = e; render(); } }
+  function loadLive() { return get("live").then(function (d) { live = d; loaded = true; err = null; sample(d); render(); }).catch(fail); }
+  function loadToday() { return range(dayStart()).then(function (a) { today = a; render(); }).catch(fail); }
+  function loadMonth() { return firstReading(monthStart()).then(function (p) { monthFirst = p; render(); }).catch(fail); }
+  function loadWeek() {
+    var days = [6, 5, 4, 3, 2, 1, 0];
+    return Promise.all(days.map(function (b) { return firstReading(dayStart(b), b ? dayStart(b - 1) - 1 : null); })).then(function (f) {
+      week = days.map(function (b, i) { return { ts: dayStart(b), first: f[i], next: f[i + 1] || null }; }); render();
+    }).catch(fail);
   }
+  function loadAll() { if (!KEY) { render(); return; } loadLive(); loadToday(); loadMonth(); if (view === "history") loadWeek(); }
 
-  function loadLive() {
-    return get("live").then(function (d) { live = d; lastError = null; render(); })
-      .catch(function (e) { lastError = e; render(); });
-  }
-  function loadToday() {
-    return get("history", { orderBy: '"ts"', startAt: midnight() })
-      .then(function (d) { today = toSortedArray(d); render(); })
-      .catch(function (e) { lastError = e; render(); });
-  }
-  function loadMonth() {
-    return get("history", { orderBy: '"ts"', startAt: monthStart(), limitToFirst: 1 })
-      .then(function (d) { monthFirst = toSortedArray(d)[0] || null; render(); })
-      .catch(function (e) { lastError = e; render(); });
-  }
+  // ---------- sums ----------
+  function withKwh() { return today.filter(function (p) { return has(p, "kwh"); }); }
+  function used(a, b) { return has(a, "kwh") && has(b, "kwh") && b.kwh >= a.kwh ? b.kwh - a.kwh : null; }
+  function online() { return has(live, "ts") && Date.now() - live.ts <= OFFLINE_MS; }
 
-  function setState(id, text, cls) { var el = $(id); el.textContent = text || "\u00a0"; el.className = "state" + (cls ? " " + cls : ""); }
-  function banner(text) { var b = $("banner"); b.textContent = text || ""; b.classList.toggle("hidden", !text); }
-
+  // ---------- render ----------
   function render() {
-    var dot = $("dot"), st = $("statusText");
-    if (!KEY) {
-      dot.className = "dot"; st.textContent = "No box linked";
-      banner("No box linked yet. Paste your box key in Settings below, or open your Hearthline link.");
-      return;
-    }
-    if (lastError && !live) { dot.className = "dot off"; st.textContent = "Can't reach Hearthline"; }
-    else if (live && has(live, "ts")) {
-      if (Date.now() - live.ts > OFFLINE_AFTER_MS) { dot.className = "dot off"; st.textContent = "Offline since " + clock(live.ts); }
-      else { dot.className = "dot live"; st.textContent = "Live"; }
-    } else { dot.className = "dot"; st.textContent = "Waiting for the box"; }
-    banner(RATE ? "" : "Add your rate per kWh in Settings to see pesos.");
+    var on = online(), dot = $("dot"), st;
+    if (!KEY) { dot.className = "dot"; st = "No box"; }
+    else if (on) { dot.className = "dot live"; st = "Live"; }
+    else if (has(live, "ts")) { dot.className = "dot off"; st = "Offline"; }
+    else if (err) { dot.className = "dot off"; st = "No connection"; }
+    else { dot.className = "dot"; st = loaded ? "Waiting" : "Connecting"; }
+    set("stat", st);
 
-    // Right now
-    var peak = today.reduce(function (mx, p) { return has(p, "w") && p.w > mx ? p.w : mx; }, 0);
-    var online = live && has(live, "ts") && Date.now() - live.ts <= OFFLINE_AFTER_MS;
-    if (has(live, "w")) {
-      $("watts").textContent = fmt(live.w, 0);
-      $("wattsCost").textContent = RATE ? peso(live.w / 1000 * RATE) + " per hour" : "Using now";
-      var scale = Math.max(peak, live.w, 500);
-      $("ringProg").setAttribute("stroke-dasharray", Math.min(100, live.w / scale * 100).toFixed(1) + " 100");
-      $("ringCap").textContent = peak > 0 ? "A full ring is today's peak of " + fmt(peak, 0) + " W" : "\u00a0";
-      var spark = $("ringSpark");
-      spark.classList.toggle("off", !online || live.w <= 0);
-      spark.style.animationDuration = Math.max(1.1, 7 - live.w / 300).toFixed(2) + "s";
+    var w = on && has(live, "w") ? live.w : null, peak = today.reduce(function (m, p) { return has(p, "w") && p.w > m ? p.w : m; }, 0);
+    set("watts", w === null ? "–" : fmt(w)); $("wattsBox").classList.toggle("none", w === null);
+    set("under", w === null ? "Using now" : RATE ? peso(w / 1000 * RATE, 2) + " an hour" : "Using now");
+    var top = Math.max(peak, w || 0, 500), pct = w ? Math.min(100, w / top * 100) : 0;
+    $("prog").setAttribute("stroke-dasharray", pct.toFixed(1) + " 100"); $("prog").classList.toggle("zero", !pct);
+    if (pct) { $("spark").removeAttribute("hidden"); $("spark").style.animationDuration = Math.max(1.1, 7 - w / 300).toFixed(2) + "s"; } else $("spark").setAttribute("hidden", "");
+    set("cap", w === null ? "" : peak >= 500 ? "A full ring is today's peak, " + fmt(peak) + " W" : "A full ring is 500 W");
+
+    // One card, only when something needs doing
+    var t = "", s = "", go = null;
+    if (!KEY) { t = "Link your box"; s = "Paste your box key in Settings."; go = "settings"; }
+    else if (has(live, "ts") && !on) { t = "Your box is offline"; s = "Last heard from at " + clock(live.ts) + ". Check its power and your Wi-Fi."; }
+    else if (err && !live) { t = "Can't reach Hearthline"; s = "Check your internet connection. It keeps trying."; }
+    else if (loaded && !live) { t = "Waiting for your box"; s = "Plug it in and it shows up here."; }
+    else if (on && !has(live, "w")) { t = "Power meter not connected"; s = "Your box is online. Power and pesos start once the meter is wired in."; }
+    else if (on && !RATE) { t = "Add your electricity rate"; s = "See your power use in pesos."; go = "settings"; }
+    $("note").hidden = !t; set("noteT", t); set("noteS", s); $("note").onclick = go ? function () { show(go); } : null;
+    $("note").disabled = !go; $("noteC").style.display = go ? "" : "none";
+
+    var f = withKwh()[0], d = used(f, live), full = f && f.ts - dayStart() < 600000;
+    set("day", d === null ? "–" : money(d));
+    set("dayS", d === null ? "No readings yet" : (RATE ? fmt(d, 1) + " kWh since " : "Since ") + (full ? "midnight" : clock(f.ts)));
+    var h = d === null ? 0 : (live.ts - f.ts) / HOUR;
+    set("pace", h >= 1 && full ? money(d / h * 24) : "–");
+    set("paceS", h >= 1 && full ? "At today's pace" : d === null ? "Needs a day of readings" : full ? "After an hour of readings" : "From tomorrow");
+
+    if (on && has(live, "v")) reading("volt", fmt(live.v), "V", live.v < 207 ? "Low" : live.v > 253 ? "High" : "Normal", live.v < 207 || live.v > 253 ? "bad" : "ok");
+    else reading("volt", null, "", "No meter yet");
+    if (on && has(live, "leak_ma")) reading("leak", fmt(live.leak_ma, 1), "mA", live.leak_ma >= 30 ? "Danger" : live.leak_ma >= 5 ? "Watch" : "Normal", live.leak_ma >= 30 ? "bad" : live.leak_ma >= 5 ? "warn" : "ok");
+    else reading("leak", null, "", on && has(live, "leak_raw") ? "Not calibrated" : "No reading");
+
+    if (view === "history") renderHistory(d);
+    set("iStat", on ? "Live" : has(live, "ts") ? "Offline since " + clock(live.ts) : st);
+    set("iWifi", on && has(live, "rssi") ? (live.rssi > -60 ? "Strong" : live.rssi > -72 ? "Good" : live.rssi > -82 ? "Weak" : "Very weak") : "–");
+    var u = on && has(live, "up_s") ? live.up_s : null;
+    set("iUp", u === null ? "–" : u < 3600 ? Math.max(1, Math.round(u / 60)) + " min" : u < 86400 ? fmt(u / 3600, 1) + " hours" : fmt(u / 86400, 1) + " days");
+    if ($("test").open) renderTest();
+  }
+
+  function renderHistory(d) {
+    if (span === "day") {
+      var pts = today.filter(function (p) { return has(p, "w"); });
+      set("chB", d === null ? "–" : money(d)); set("chS", d === null ? "No meter readings today" : "Used so far today");
+      dayChart(pts);
     } else {
-      $("watts").textContent = "—"; $("wattsCost").textContent = "Using now";
-      $("ringProg").setAttribute("stroke-dasharray", "0 100"); $("ringCap").textContent = "\u00a0";
-      $("ringSpark").classList.add("off");
+      var v = (week || []).map(function (x, i) { var e = i === 6 ? live : x.next; return { ts: x.ts, k: used(x.first, e) }; });
+      var got = v.filter(function (x) { return x.k !== null; }), sum = got.reduce(function (a, x) { return a + x.k; }, 0);
+      set("chB", got.length ? money(sum) : "–"); set("chS", got.length ? "Used in the last 7 days" : week ? "No meter readings this week" : "Loading");
+      weekChart(v);
     }
-
-    if (has(live, "v")) {
-      $("volts").textContent = fmt(live.v, 0);
-      if (live.v < 207) setState("voltsTag", "Low", "bad");
-      else if (live.v > 253) setState("voltsTag", "High", "bad");
-      else setState("voltsTag", "Normal", "ok");
-    } else { $("volts").textContent = "—"; setState("voltsTag", ""); }
-
-    if (has(live, "leak_ma")) {
-      $("leak").textContent = fmt(live.leak_ma, 1);
-      if (live.leak_ma >= 30) setState("leakTag", "Danger", "bad");
-      else if (live.leak_ma >= 5) setState("leakTag", "Watch", "warn");
-      else setState("leakTag", "Normal", "ok");
-    } else { $("leak").textContent = "—"; setState("leakTag", ""); }
-
-    // Today, on the plate
-    var first = today.length ? today[0] : null, pace = $("pace");
-    if (has(live, "kwh") && has(first, "kwh") && live.kwh >= first.kwh) {
-      var kwhDay = live.kwh - first.kwh;
-      $("pesoToday").textContent = RATE ? pesoWhole(kwhDay * RATE) : fmt(kwhDay, 2) + " kWh";
-      $("kwhToday").textContent = fmt(kwhDay, 2) + " kWh since " + (first.ts - midnight() < 600000 ? "midnight" : clock(first.ts));
-      var hrs = (live.ts - first.ts) / 3600000;
-      if (RATE && hrs >= 1 && first.ts - midnight() < 600000) {
-        pace.textContent = pesoWhole(kwhDay / hrs * 24 * RATE); $("paceSub").textContent = "by midnight";
-      } else { pace.textContent = "—"; $("paceSub").textContent = RATE ? "after an hour of data" : "add your rate"; }
-    } else {
-      $("pesoToday").textContent = "—";
-      $("kwhToday").textContent = today.length ? "Counter reset. Waiting." : "Waiting for the first reading";
-      pace.textContent = "—";
-    }
-
-    // Always-on load: 10th percentile of 1–5 AM watts
-    var m = midnight(), night = today.filter(function (p) {
-      return has(p, "w") && p.ts >= m + 3600000 && p.ts < m + 5 * 3600000;
-    }).map(function (p) { return p.w; }).sort(function (a, b) { return a - b; });
+    var m = dayStart(), night = today.filter(function (p) { return has(p, "w") && p.ts >= m + HOUR && p.ts < m + 5 * HOUR; }).map(function (p) { return p.w; }).sort(function (a, b) { return a - b; });
     if (night.length >= 30) {
-      var base = night[Math.floor(night.length * 0.1)];
-      $("baseW").textContent = fmt(base, 0) + " W";
-      $("baseNote").textContent = RATE
-        ? "Running day and night. That's about " + pesoWhole(base / 1000 * 24 * 30 * RATE) + " a month."
-        : "Running day and night. Add your rate to see what it costs.";
-    } else {
-      $("baseW").textContent = "—";
-      $("baseNote").textContent = "Ready after 5 AM, once the box has watched a full night.";
-    }
-
-    // This month
-    if (has(live, "kwh") && has(monthFirst, "kwh") && live.kwh >= monthFirst.kwh) {
-      var kwhMonth = live.kwh - monthFirst.kwh, hours = (live.ts - monthFirst.ts) / 3600000;
-      $("monthPeso").textContent = RATE ? peso(kwhMonth * RATE) : fmt(kwhMonth, 1) + " kWh";
-      if (hours >= 24) {
-        var d = new Date(), daysInMonth = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
-        var proj = kwhMonth / hours * 24 * daysInMonth;
-        $("monthNote").textContent = fmt(kwhMonth, 1) + " kWh so far. On track for " + (RATE ? pesoWhole(proj * RATE) : fmt(proj, 0) + " kWh") + " this month.";
-      } else {
-        $("monthNote").textContent = fmt(kwhMonth, 1) + " kWh so far. Projection after a full day of data.";
-      }
-    } else {
-      $("monthPeso").textContent = "—";
-      $("monthNote").textContent = "Since this box started recording.";
-    }
-
-    drawChart();
+      var b = night[Math.floor(night.length * .1)]; reading("base", fmt(b), "W");
+      set("baseS", RATE ? "Runs day and night, about " + peso(b / 1000 * 720 * RATE) + " a month" : "Runs day and night");
+    } else { reading("base", "–"); set("baseS", "Measured overnight, from 1 to 5 AM"); }
+    var k = used(monthFirst, live);
+    if (k !== null) {
+      reading("mon", money(k)); var hrs = (live.ts - monthFirst.ts) / HOUR, n = new Date();
+      set("monS", hrs >= 24 ? "On track for " + money(k / hrs * 24 * new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate()) : "Forecast after a full day");
+    } else { reading("mon", "–"); set("monS", "Starts with the first meter reading"); }
   }
 
-  function drawChart() {
-    var W = 520, H = 150, padB = 22, top = 16, m = midnight(), day = 86400000;
-    var pts = today.filter(function (p) { return has(p, "w"); });
-    var max = Math.max(100, Math.max.apply(null, pts.map(function (p) { return p.w; }).concat([0])));
-    var x = function (ts) { return (ts - m) / day * W; };
-    var y = function (w) { return (H - padB) - w / max * (H - padB - top); };
-    var line = pts.map(function (p) { return x(p.ts).toFixed(1) + "," + y(p.w).toFixed(1); }).join(" ");
-    var area = pts.length > 1 ? "M" + x(pts[0].ts).toFixed(1) + "," + (H - padB) + " L" + line.replace(/ /g, " L") +
-      " L" + x(pts[pts.length - 1].ts).toFixed(1) + "," + (H - padB) + " Z" : "";
-    var ticks = [0, 6, 12, 18, 24].map(function (h) {
-      var label = h === 0 || h === 24 ? "12 AM" : h === 12 ? "12 PM" : (h < 12 ? h + " AM" : (h - 12) + " PM");
-      var tx = x(m + h * 3600000), anchor = h === 0 ? "start" : h === 24 ? "end" : "middle";
-      return '<text x="' + tx + '" y="' + (H - 4) + '" font-size="11" fill="#8e8e93" text-anchor="' + anchor + '">' + label + '</text>' +
-        (h > 0 && h < 24 ? '<line x1="' + tx + '" y1="' + top + '" x2="' + tx + '" y2="' + (H - padB) + '" stroke="rgba(60,60,67,0.10)"/>' : "");
-    }).join("");
-    var nowX = x(Date.now());
-    $("chart").innerHTML =
-      '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Power use today. Peak ' + fmt(max, 0) + ' watts.">' +
-      '<defs><linearGradient id="fillg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dc242" stop-opacity="0.45"/><stop offset="1" stop-color="#7dc242" stop-opacity="0"/></linearGradient></defs>' +
-      '<text x="0" y="10" font-size="11" fill="#8e8e93">Peak ' + fmt(max, 0) + ' W</text>' +
-      ticks +
-      '<line x1="0" y1="' + (H - padB) + '" x2="' + W + '" y2="' + (H - padB) + '" stroke="rgba(60,60,67,0.18)"/>' +
-      (pts.length > 1
-        ? '<path d="' + area + '" fill="url(#fillg)"/><polyline points="' + line + '" fill="none" stroke="#5fa52a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
-          '<circle cx="' + x(pts[pts.length - 1].ts).toFixed(1) + '" cy="' + y(pts[pts.length - 1].w).toFixed(1) + '" r="4" fill="#7dc242" stroke="#fff" stroke-width="2"/>'
-        : '<text x="' + W / 2 + '" y="' + (H / 2) + '" font-size="14" fill="#8e8e93" text-anchor="middle">No readings yet today</text>') +
-      '<line x1="' + nowX + '" y1="' + top + '" x2="' + nowX + '" y2="' + (H - padB) + '" stroke="rgba(60,60,67,0.25)" stroke-dasharray="2 3"/>' +
-      '</svg>';
+  var NO = function (W, H, t) { return '<text x="' + W / 2 + '" y="' + H / 2 + '" text-anchor="middle" style="font-size:15px">' + t + "</text>"; };
+  function svg(W, H, label, inner) { return '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + label + '">' + inner + "</svg>"; }
+  function dayChart(p) {
+    var W = 340, H = 190, B = 164, T = 16, m = dayStart(), mx = p.reduce(function (a, q) { return Math.max(a, q.w); }, 100);
+    var x = function (t) { return (t - m) / DAY * W; }, y = function (v) { return B - v / mx * (B - T); }, out = "";
+    [0, 6, 12, 18].forEach(function (h) {
+      var X = h / 24 * W; out += '<path d="M' + X + " " + T + "V" + B + '" stroke="var(--hair)" stroke-width="1" stroke-dasharray="2 3"/><text x="' + (X + 3) + '" y="' + (H - 8) + '">' + (h % 12 || 12) + (h < 12 ? " AM" : " PM") + "</text>";
+    });
+    out += '<path d="M0 ' + B + "H" + W + '" stroke="var(--hair)"/>';
+    if (p.length > 1) {
+      var L = p.map(function (q) { return x(q.ts).toFixed(1) + " " + y(q.w).toFixed(1); }).join("L"), z = p[p.length - 1];
+      out += '<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--green)" stop-opacity=".42"/><stop offset="1" stop-color="var(--green)" stop-opacity=".03"/></linearGradient></defs>' +
+        '<path d="M' + x(p[0].ts).toFixed(1) + " " + B + "L" + L + "L" + x(z.ts).toFixed(1) + " " + B + 'Z" fill="url(#ag)"/><path d="M' + L + '" fill="none" stroke="var(--green-deep)" stroke-width="2.2" stroke-linejoin="round"/>' +
+        '<circle cx="' + x(z.ts).toFixed(1) + '" cy="' + y(z.w).toFixed(1) + '" r="4.5" fill="var(--green)" stroke="var(--card)" stroke-width="2.5"/><text x="' + W + '" y="10" text-anchor="end">Peak ' + fmt(mx) + " W</text>";
+    } else out += NO(W, B + T, "Nothing to show yet");
+    $("chart").innerHTML = svg(W, H, "Power use through the day", out);
+  }
+  function weekChart(v) {
+    var W = 340, H = 190, B = 164, T = 26, mx = v.reduce(function (a, q) { return Math.max(a, q.k || 0); }, 0), s = W / 7, out = '<path d="M0 ' + B + "H" + W + '" stroke="var(--hair)"/>';
+    v.forEach(function (q, i) {
+      var X = i * s + s / 2, h = mx && q.k ? Math.max(4, q.k / mx * (B - T)) : 0, r = Math.min(7, h / 2);
+      if (h) out += '<path d="M' + (X - 14) + " " + B + "v" + -(h - r) + "a" + r + " " + r + " 0 0 1 " + r + " " + -r + "h" + (28 - 2 * r) + "a" + r + " " + r + " 0 0 1 " + r + " " + r + "v" + (h - r) + 'z" fill="var(--green)" opacity="' + (i === 6 ? 1 : .55) + '"/>' +
+        '<text x="' + X + '" y="' + (B - h - 6) + '" text-anchor="middle">' + (RATE ? fmt(q.k * RATE) : fmt(q.k, 1)) + "</text>";
+      out += '<text x="' + X + '" y="' + (H - 8) + '" text-anchor="middle">' + new Date(q.ts).toLocaleDateString("en-PH", { weekday: "short" }) + "</text>";
+    });
+    if (!mx) out += NO(W, B + T, week ? "Nothing to show yet" : "Loading");
+    $("chart").innerHTML = svg(W, H, "Power use per day", out);
   }
 
-  // Settings
-  $("rateIn").value = RATE || "";
-  $("keyIn").value = KEY;
-  $("saveBtn").addEventListener("click", function () {
-    var note = $("saveNote"), r = parseFloat($("rateIn").value), k = $("keyIn").value.trim();
-    note.className = "note";
-    if ($("rateIn").value && !(r > 0)) { note.textContent = "Enter a rate above zero, like 12.50."; note.className = "note err"; return; }
-    if (k && !/^[a-f0-9]{32,}$/i.test(k)) { note.textContent = "That box key isn't valid. Copy it again from your Hearthline link."; note.className = "note err"; return; }
-    RATE = r > 0 ? r : null; store.set("hl_rate", RATE ? String(RATE) : "");
-    var keyChanged = k !== KEY; KEY = k; store.set("hl_key", KEY);
-    note.textContent = "Settings saved.";
-    if (keyChanged) { live = null; today = []; monthFirst = null; refreshAll(); } else { render(); }
-  });
+  // ---------- sensor test ----------
+  var STEPS = [
+    ["off", "1. Everything off", "Cord unplugged from the wall"],
+    ["fan", "2. Fan on", "One wire through the ring"],
+    ["small", "3. Small light only", "Fan unplugged, one LED bulb on"]
+  ];
+  var res = {}, sig = [], rec = null; try { res = JSON.parse(store.get("hl_test") || "{}") || {}; } catch (e) { res = {}; }
+  function sample(d) {
+    if (!has(d, "leak_raw") || (sig.length && sig[sig.length - 1].ts === d.ts)) return;
+    sig.push({ ts: d.ts, v: d.leak_raw * 1000 }); if (sig.length > 60) sig.shift();
+    if (rec) { rec.v.push(d.leak_raw * 1000); if (rec.v.length >= 5) {
+      var a = rec.v.slice().sort(function (p, q) { return p - q; }); res[rec.id] = a[2]; store.set("hl_test", JSON.stringify(res)); rec = null; toast("Recorded"); } }
+  }
+  function net(v) { return Math.sqrt(Math.max(0, v * v - res.off * res.off)); }
+  function renderTest() {
+    var on = online() && has(live, "leak_raw");
+    set("sigN", on ? fmt(live.leak_raw * 1000, 1) : "–"); set("sigS", on ? "Signal strength, live" : "No signal. Check that the box is live.");
+    var W = 320, H = 64, mx = sig.reduce(function (a, p) { return Math.max(a, p.v); }, 10);
+    $("sigC").innerHTML = sig.length > 1 ? svg(W, H, "Recent signal", '<path d="M' + sig.map(function (p, i) { return (i / (sig.length - 1) * W).toFixed(1) + " " + (H - 3 - p.v / mx * (H - 8)).toFixed(1); }).join("L") + '" fill="none" stroke="var(--green-deep)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>') : "";
+    STEPS.forEach(function (s) {
+      var b = $("rec-" + s[0]), active = rec && rec.id === s[0];
+      set("rec-" + s[0], active ? rec.v.length + " of 5" : has(res, s[0]) ? fmt(res[s[0]], 1) : "Record"); b.disabled = !on || !!rec;
+    });
+    var t, p, W0 = num($("fanW").value);
+    if (!has(res, "off")) { t = "Start with everything off"; p = "This records the sensor's own background hum."; }
+    else if (!has(res, "fan")) { t = "Now switch the fan on"; p = "The number should jump well above " + fmt(res.off, 1) + "."; }
+    else if (res.fan < res.off * 2) { t = "The sensor isn't seeing the fan"; p = "Check that only one wire goes through the ring, the fan is running, and the brown wire is still on D34. Then record step 2 again."; }
+    else {
+      t = "The sensor works"; p = "The fan reads " + fmt(res.fan / res.off, 1) + " times the background.";
+      if (W0) {
+        var perMa = net(res.fan) / (W0 / 220 * 1000), floor = res.off / perMa;
+        p += " Smallest leak it can spot: roughly " + fmt(floor, floor < 10 ? 1 : 0) + " mA. " + (floor <= 5 ? "That meets the 5 mA target." : "The target is 5 mA, so the real box needs a more sensitive ring.");
+      } else p += " Enter the fan's watts to see the smallest leak it can spot.";
+      if (has(res, "small")) p += res.small > res.off * 1.3 ? " It can see the small light too." : " It can't tell the small light from the background.";
+    }
+    set("verT", t); set("verS", p);
+  }
+  $("steps").innerHTML = STEPS.map(function (s) { return '<div class="row"><div>' + s[1] + '<span class="sub">' + s[2] + '</span></div><button class="pill" id="rec-' + s[0] + '" aria-label="Record: ' + s[1].slice(3) + '">Record</button></div>'; }).join("");
+  STEPS.forEach(function (s) { $("rec-" + s[0]).onclick = function () { rec = { id: s[0], v: [] }; renderTest(); }; });
+  $("openTest").onclick = function () { $("test").showModal(); renderTest(); loadLive(); };
+  $("closeTest").onclick = function () { $("test").close(); };
+  $("test").onclose = function () { rec = null; };
+  $("test").onclick = function (e) { if (e.target === $("test")) $("test").close(); };
+  $("resetTest").onclick = function () { res = {}; rec = null; store.set("hl_test", "{}"); renderTest(); };
+  $("fanW").value = store.get("hl_fanw") || "";
+  $("fanW").oninput = function () { store.set("hl_fanw", $("fanW").value); renderTest(); };
 
-  function refreshAll() { if (!KEY) { render(); return; } loadLive(); loadToday(); loadMonth(); }
+  // ---------- navigation and settings ----------
+  var NAMES = { today: "Hearthline", history: "History", settings: "Settings" };
+  function bar() { $("nav").classList.toggle("on", window.scrollY > 44); }
+  function show(v) {
+    view = v; Object.keys(NAMES).forEach(function (n) { $("v-" + n).hidden = n !== v; });
+    document.querySelectorAll(".tabs button").forEach(function (b) { if (b.dataset.v === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+    $("nav").textContent = NAMES[v]; window.scrollTo(0, 0); bar();
+    if (v === "history" && KEY) loadWeek(); render();
+  }
+  document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { show(b.dataset.v); }; });
+  window.addEventListener("scroll", bar, { passive: true });
+  function pick(s) { span = s; $("segD").setAttribute("aria-selected", s === "day"); $("segW").setAttribute("aria-selected", s === "week"); render(); }
+  $("segD").onclick = function () { pick("day"); }; $("segW").onclick = function () { pick("week"); };
 
-  refreshAll();
-  setInterval(function () { if (KEY) loadLive(); }, 5000);
-  setInterval(function () { if (KEY) loadToday(); }, 120000);
-  setInterval(function () { if (KEY) loadMonth(); }, 600000);
+  var tt; function toast(m) { set("toast", m); $("toast").classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { $("toast").classList.remove("on"); }, 1900); }
+  $("rate").value = RATE || ""; $("key").value = KEY;
+  $("rate").onchange = function () {
+    var raw = $("rate").value.trim(), n = num(raw);
+    if (raw && !n) { toast("Enter a number, like 12.50"); $("rate").value = RATE || ""; return; }
+    RATE = n; store.set("hl_rate", n || ""); render(); toast(n ? "Rate saved" : "Rate cleared");
+  };
+  $("key").onchange = function () {
+    var k = $("key").value.trim(), m = k.match(/k=([a-f0-9]{32,})/i); if (m) k = m[1];
+    if (k && !/^[a-f0-9]{32,}$/i.test(k)) { toast("That key isn't valid"); $("key").value = KEY; return; }
+    $("key").value = k; if (k === KEY) return;
+    KEY = k; store.set("hl_key", k); live = null; loaded = false; today = []; monthFirst = null; week = null; err = null; sig = []; loadAll(); toast(k ? "Box linked" : "Box removed");
+  };
+  document.querySelectorAll("main input, #fanW").forEach(function (i) { i.onkeydown = function (e) { if (e.key === "Enter") i.blur(); }; });
+  $("showKey").onclick = function () { var h = $("key").classList.toggle("secret"); set("showKey", h ? "Show key" : "Hide key"); };
+
+  show("today"); loadAll();
+  var every = function (ms, f) { setInterval(function () { if (KEY && !document.hidden) f(); }, ms); };
+  every(3000, loadLive); every(60000, loadToday); every(600000, loadMonth); every(120000, function () { if (view === "history") loadWeek(); });
   setInterval(render, 15000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) loadAll(); });
 })();
 </script>
 </body>
