@@ -152,68 +152,142 @@
   .verdict p { margin: 0; font-size: 15px; color: var(--ink2); }
   .toast { position: fixed; z-index: 9; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 96px); transform: translate(-50%, 12px); padding: 11px 18px; border-radius: 100px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 600; opacity: 0; pointer-events: none; transition: .2s; white-space: nowrap; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
-  @media (max-width: 350px) { .watts { font-size: 62px; } .watts.word { font-size: 38px; } .v { font-size: 27px; } .tabs button, .tabs .thumb { width: 88px; } }
+  /* friendly layer */
+  .title h1 { font-size: 32px; }
+  .gear { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--fill); }
+  .gear svg { width: 23px; height: 23px; }
+  .ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero { width: min(94%, 356px); }
+  .hero-in { padding: 0 19%; color: var(--ink); }
+  .hero .mark { width: 50px; height: 50px; stroke-width: 2.3; color: var(--green-ink); margin-bottom: 6px; }
+  .hero.t1 .mark { color: var(--amber); } .hero.t2 .mark { color: var(--red); } .hero.dim .mark { color: var(--ink2); }
+  .hero .word { font: 700 36px/1.06 var(--sf); letter-spacing: -.03em; text-wrap: balance; }
+  .hero .say { font-size: 16px; line-height: 1.3; color: var(--ink2); margin-top: 7px; text-wrap: balance; }
+  .mark .p { stroke-dasharray: 1; animation: draw .7s .15s cubic-bezier(.3,0,.2,1) both; }
+  .act { position: relative; z-index: 1; border-radius: 26px; padding: 18px; margin: 0 0 12px; background: var(--card); }
+  .act b { display: block; font: 700 21px/1.2 var(--sf); letter-spacing: -.02em; }
+  .act p { margin: 5px 0 15px; font-size: 16px; line-height: 1.35; color: var(--ink2); }
+  .cta { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 52px; padding: 0 20px; border-radius: 100px; font-size: 17px; font-weight: 600; text-decoration: none; color: #fff; background: #35780f; transition: transform .3s var(--spring); }
+  .cta:active { transform: scale(.97); } .cta svg { width: 21px; height: 21px; }
+  .cta.t1 { background: #a85a00; } .cta.t2 { background: #c9190f; } .cta.soft { background: var(--fill); color: var(--green-ink); }
+  .cta + .cta { margin-top: 10px; }
+  .spend { padding: 18px; }
+  .spend .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .spend .k { font-size: 16px; } .spend .v { font-size: 34px; }
+  .spend .x { font-size: 14px; color: var(--ink2); margin-top: 3px; }
+  .spend .tell { border-top: .5px solid var(--hair); margin-top: 15px; padding-top: 13px; font-size: 16px; line-height: 1.35; }
+  .chk { display: flex; align-items: center; gap: 13px; min-width: 0; }
+  .row .sub { font-size: 15px; line-height: 1.3; }
+  .blob { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--fill); color: var(--ink2); transition: background .4s, color .4s; }
+  .blob svg { width: 21px; height: 21px; stroke-width: 2.3; }
+  .blob.ok { background: rgba(125,194,66,.2); color: var(--green-ink); } .blob.warn { background: rgba(255,159,10,.2); color: var(--amber); } .blob.bad { background: rgba(255,59,48,.15); color: var(--red); }
+  .blob.in { animation: popin .5s var(--spring); } @keyframes popin { from { transform: scale(.4); } }
+  .row { min-height: 62px; } .set .row { min-height: 54px; }
+  .chart .big { font-size: 34px; } .chart .s { font-size: 16px; }
+  .tellcard { padding: 16px 18px; margin-top: 12px; font-size: 17px; line-height: 1.38; } .tellcard p { margin: 0; } .tellcard p + p { margin-top: 10px; color: var(--ink2); font-size: 16px; }
+  .foot { font-size: 14px; line-height: 1.35; } .lab { font-size: 14px; }
+  .steps { list-style: none; margin: 18px 0 0; padding: 0; border-radius: 22px; overflow: hidden; }
+  .steps button { display: flex; width: 100%; gap: 14px; align-items: flex-start; text-align: left; padding: 15px 16px; font-size: 18px; line-height: 1.35; }
+  .steps .inf { padding: 14px 18px; font-size: 18px; line-height: 1.38; } .steps.info li + li::before { left: 18px; }
+  .steps li { position: relative; } .steps li + li::before { content: ""; position: absolute; top: 0; left: 60px; right: 0; border-top: .5px solid var(--hair); }
+  .num { flex: none; width: 30px; height: 30px; margin-top: -3px; border-radius: 50%; display: grid; place-items: center; font: 700 16px/1 var(--round); background: var(--fill); transition: background .25s, color .25s; }
+  .num svg { width: 18px; height: 18px; stroke-width: 3; display: none; }
+  [aria-pressed=true] .num { background: #35780f; color: #fff; } [aria-pressed=true] .num svg { display: block; animation: popin .45s var(--spring); } [aria-pressed=true] .num i { display: none; }
+  [aria-pressed=true] .tx { color: var(--ink2); } .num i { font-style: normal; }
+  .g-top { padding: 4px 4px 0; } .g-top .blob { width: 56px; height: 56px; margin-bottom: 13px; } .g-top .blob svg { width: 31px; height: 31px; }
+  .g-top h2 { font-size: 28px; line-height: 1.13; margin: 0; letter-spacing: -.026em; text-wrap: balance; } .g-top p { font-size: 18px; line-height: 1.4; color: var(--ink2); margin: 9px 0 0; }
+  .g-after { font-size: 16px; line-height: 1.42; color: var(--ink2); margin: 16px 4px 20px; }
+  details.pro { margin-top: 30px; } details.pro > summary { list-style: none; cursor: pointer; } details.pro > summary::-webkit-details-marker { display: none; }
+  details.pro > summary .chev { transition: transform .3s var(--spring); } details.pro[open] > summary .chev { transform: rotate(90deg); }
+  .tabs .thumb { transition: transform .46s var(--spring), opacity .2s; } .tabs .thumb.no { opacity: 0; }
+  .tabs button { font-size: 12px; }
+  @media (max-width: 350px) { .hero .word { font-size: 30px; } .hero .say { font-size: 14px; } .hero .mark { width: 40px; height: 40px; } .title h1 { font-size: 28px; } .spend .v { font-size: 28px; } .watts { font-size: 62px; } .watts.word { font-size: 38px; } .v { font-size: 27px; } .tabs button, .tabs .thumb { width: 88px; } }
   @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+  @media (prefers-color-scheme: dark) { dialog { --bg: #161618; --card: #252528; } }
 </style>
 </head>
 <body>
 <div class="nav" id="nav" aria-hidden="true"></div>
 <main>
   <section id="v-today">
-    <div class="title"><h1>Hearthline</h1><span class="status" role="status"><i class="dot" id="dot"></i><span id="stat">Connecting</span></span></div>
-    <button class="hero" id="hero" aria-label="Power now. Tap to switch between watts and pesos.">
+    <div class="title"><h1 id="hi">Hello</h1><button class="gear" id="gear" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
+    <button class="hero" id="hero">
       <canvas id="dial" aria-hidden="true"></canvas>
-      <span class="hero-in"><span class="lead" id="lead">Using now</span><span class="watts word" id="wattsBox"><span id="watts">Hello</span><small id="unit">W</small></span><span class="under dim" id="under"></span></span>
+      <span class="hero-in" role="status"><span id="mark"></span><span class="word" id="word">Hello</span><span class="say" id="say"></span></span>
     </button>
-    <button class="note" id="note" hidden style="margin:0 0 12px"><span><b id="noteT"></b><span id="noteS"></span></span><svg class="chev" id="noteC" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button>
-    <div class="card money">
-      <div class="top"><div><div class="k">Today</div><div class="v" id="day">–</div></div><div><div class="k">By midnight</div><div class="v g" id="pace">–</div></div></div>
-      <div class="bar"><i id="bar"></i></div>
-      <div class="s" id="dayS"></div>
+    <div class="act" id="act" hidden><b id="actT"></b><p id="actS"></p><button class="cta" id="actB"></button></div>
+    <div class="card list" id="setup" hidden></div>
+    <div class="card spend" id="spend">
+      <div class="two"><div><div class="k">Today</div><div class="v" id="day">–</div><div class="x">so far</div></div><div><div class="k" id="monK">This month</div><div class="v g" id="mon">–</div><div class="x" id="monX"></div></div></div>
+      <div class="tell" id="tell" hidden></div>
     </div>
-    <div class="duo">
-      <div class="card tile"><div class="k">Voltage</div><div class="n" id="voltN"></div><div class="gauge" id="voltG"><b style="left:27%;right:27%"></b><i></i></div><span class="st" id="voltS"></span></div>
-      <div class="card tile"><div class="k">Leakage</div><div class="n" id="leakN"></div><div class="gauge" id="leakG"><b style="left:0;right:50%"></b><i></i></div><span class="st" id="leakS"></span></div>
-    </div>
+    <div id="hchk"><h2>Home check</h2>
+    <div class="card list"><button class="row" id="cWire"><span class="chk"><span class="blob" id="cWireB"></span><span>Wiring<span class="sub" id="cWireS"></span></span></span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button><button class="row" id="cPow"><span class="chk"><span class="blob" id="cPowB"></span><span>Power supply<span class="sub" id="cPowS"></span></span></span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button><button class="row" id="cBox"><span class="chk"><span class="blob" id="cBoxB"></span><span>Hearthline box<span class="sub" id="cBoxS"></span></span></span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button></div></div>
   </section>
 
   <section id="v-history" hidden>
-    <div class="title"><h1>History</h1></div>
-    <div class="seg" role="tablist"><span class="thumb" id="segT"></span><button role="tab" id="segD" aria-selected="true">Today</button><button role="tab" id="segW" aria-selected="false">7 days</button></div>
+    <div class="title"><h1>Spending</h1></div>
+    <div class="seg" role="tablist"><span class="thumb" id="segT"></span><button role="tab" id="segW" aria-selected="true">7 days</button><button role="tab" id="segD" aria-selected="false">Today</button></div>
     <div class="card chart"><div class="big" id="chB">–</div><div class="s" id="chS"></div><div id="chart"></div></div>
-    <h2>Where it goes</h2>
-    <div class="card list">
-      <div class="row"><div>Always-on load<span class="sub" id="baseS"></span></div><div class="r" id="base"></div></div>
-      <div class="row"><div>This month<span class="sub" id="monS"></span></div><div class="r" id="mon"></div></div>
-    </div>
+    <div class="card tellcard" id="ins" hidden><p id="insT"></p></div>
+    <h2>Always on</h2>
+    <div class="card tellcard"><p id="baseT"></p><p id="baseS"></p></div>
   </section>
 
-  <section id="v-settings" hidden>
+  <section id="v-help" hidden>
+    <div class="title"><h1>Help</h1></div>
+    <div id="helpCall"></div>
+    <h2>Emergency</h2>
+    <div class="card list" id="helpE"></div>
+    <h2>Something's wrong</h2>
+    <div class="card list" id="helpP"></div>
+    <h2>Good to know</h2>
+    <div class="card list" id="helpK"></div>
+  </section>
+
+  <section id="v-settings" class="set" hidden>
     <div class="title"><h1>Settings</h1></div>
-    <div class="lab">Electricity rate</div>
-    <div class="card list"><div class="row"><label for="rate">Pesos per kWh</label><input id="rate" type="text" inputmode="decimal" autocomplete="off" placeholder="12.50"></div></div>
-    <div class="foot">It's on your Socoteco bill. Hearthline uses it to turn power into pesos.</div>
-    <div class="lab">Your box</div>
+    <div class="lab">About you</div>
     <div class="card list">
-      <div class="row"><span>Status</span><span class="r" id="iStat"></span></div>
+      <div class="row"><label for="name">First name</label><input id="name" type="text" autocomplete="given-name" maxlength="20" placeholder="Optional"></div>
+      <div class="row"><label for="elec">Electrician's number</label><input id="elec" type="tel" autocomplete="off" placeholder="0917 123 4567"></div>
+    </div>
+    <div class="foot">Save the number once. A call button appears whenever you need it.</div>
+    <div class="lab">Your last electric bill</div>
+    <div class="card list">
+      <div class="row"><label for="bill">Amount to pay (₱)</label><input id="bill" type="text" inputmode="decimal" autocomplete="off" placeholder="2,500"></div>
+      <div class="row"><label for="bkwh">kWh used</label><input id="bkwh" type="text" inputmode="decimal" autocomplete="off" placeholder="200"></div>
+    </div>
+    <div class="foot" id="rateS"></div>
+    <details class="pro card list" id="pro"><summary class="row"><span>For the installer<span class="sub">Readings, sensor test and box key</span></span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></summary>
+      <div class="row"><span>Power</span><span class="r" id="iW"></span></div>
+      <div class="row"><span>Voltage</span><span class="r" id="iV"></span></div>
+      <div class="row"><span>Leakage</span><span class="r" id="iL"></span></div>
+      <div class="row"><span>Always-on load</span><span class="r" id="iB"></span></div>
       <div class="row"><span>Wi-Fi signal</span><span class="r" id="iWifi"></span></div>
       <div class="row"><span>Running for</span><span class="r" id="iUp"></span></div>
       <button class="row" id="openTest"><span>Sensor test<span class="sub">Check the leakage sensor with a fan</span></span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button>
-    </div>
-    <div class="lab">Box key</div>
-    <div class="card list">
-      <div class="row"><label for="key">Key</label><input id="key" class="secret" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste key"></div>
+      <div class="row"><label for="key">Box key</label><input id="key" class="secret" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste key"></div>
       <button class="row link" id="showKey">Show key</button>
-    </div>
-    <div class="foot">Anyone with this key can see your home's power use.</div>
+    </details>
+    <div class="foot">Keep the box key private. Anyone who has it can see this home's power use.</div>
   </section>
 </main>
 
 <nav class="tabs" aria-label="Sections"><span class="thumb" id="tabT"></span>
-  <button data-v="today" aria-current="page"><svg viewBox="0 0 24 24"><path d="M13.2 2.8 5 13.6h6.2l-.7 7.6L19 10.2h-6.3z"/></svg>Today</button>
-  <button data-v="history"><svg viewBox="0 0 24 24"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg>History</button>
-  <button data-v="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Settings</button>
+  <button data-v="today" aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11.2 12 4.4l8 6.8M6 9.8V19.4h12V9.8"/></svg>Home</button>
+  <button data-v="history"><svg viewBox="0 0 24 24"><path d="M5 20v-6M12 20V5M19 20v-9"/></svg>Spending</button>
+  <button data-v="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M9.7 9.6a2.4 2.4 0 1 1 3.5 2.1c-.8.4-1.2.9-1.2 1.8M12 16.6v.05"/></svg>Help</button>
 </nav>
+
+<dialog id="guide" aria-labelledby="gT"><div class="sheet">
+  <div class="sheet-top"><span></span><span></span><button id="closeGuide">Done</button></div>
+  <div class="g-top"><span class="blob" id="gB"></span><h2 id="gT"></h2><p id="gL"></p></div>
+  <ol class="card steps" id="gS"></ol>
+  <p class="g-after" id="gA"></p>
+  <div id="gC"></div>
+</div></dialog>
+
 
 <dialog id="test" aria-labelledby="testT"><div class="sheet">
   <div class="sheet-top"><span></span><span id="testT">Sensor test</span><button id="closeTest">Done</button></div>
@@ -242,7 +316,8 @@
   var hk = (location.hash.match(/k=([a-f0-9]{32,})/i) || [])[1];
   if (hk) { store.set("hl_key", hk); history.replaceState(null, "", location.pathname); }
   var KEY = store.get("hl_key") || "", RATE = num(store.get("hl_rate"));
-  var live = null, loaded = false, today = [], monthFirst = null, week = null, err = null, view = "today", span = "day", asPeso = store.get("hl_peso") === "1", fresh = true, scrub = null;
+  var NAME = store.get("hl_name") || "", ELEC = store.get("hl_elec") || "";
+  var live = null, loaded = false, today = [], monthFirst = null, week = null, err = null, view = "today", span = "week", yday = null, fresh = true, scrub = null;
 
   function num(v) { var n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return n > 0 ? n : null; }
   function has(o, k) { return !!o && typeof o[k] === "number" && isFinite(o[k]); }
@@ -272,6 +347,60 @@
     })(t0);
   }
   function still(id, text) { var t = tw[id]; if (t) { t.run = null; t.to = null; t.now = 0; } set(id, text); }
+
+
+  // ---------- the words ----------
+  var IC = {
+    check: '<path class="p" pathLength="1" d="M4.5 12.8 9.8 18 19.6 6.8"/>',
+    alert: '<path class="p" pathLength="1" d="M12 3.6 2.9 19.4h18.2z"/><path d="M12 9.8v4.2M12 16.7v.05"/>',
+    off: '<path d="M5 12.6a10 10 0 0 1 3.3-2.2M2.4 9.2a14 14 0 0 1 4-2.7M10.7 5.2A14 14 0 0 1 21.6 9.2M13.9 10.3a10 10 0 0 1 5.1 2.3M8.6 15.9a5 5 0 0 1 6.8 0M12 19.2v.05"/><path class="p" pathLength="1" d="M4 3.5 20 20.5"/>',
+    plug: '<path d="M9 3v5M15 3v5M6.5 8h11v3.4a5.5 5.5 0 0 1-11 0zM12 17v4"/>',
+    bolt: '<path class="p" pathLength="1" d="M13.2 2.8 5 13.6h6.2l-.7 7.6L19 10.2h-6.3z"/>',
+    home: '<path d="M4 11.2 12 4.4l8 6.8M6 9.8V19.4h12V9.8"/>',
+    fire: '<path d="M12 21a6.6 6.6 0 0 0 6.6-6.7c0-4.4-3.9-5.7-4.3-10.6-3 1.600-4.700 4.300-4.500 7.300-1-.5-1.600-1.400-1.800-2.500-1.600 1.500-2.600 3.500-2.600 5.800A6.600 6.600 0 0 0 12 21z"/>',
+    hand: '<path d="M12 20.300s-7.600-4.500-7.600-10.100a4.200 4.200 0 0 1 7.600-2.500 4.200 4.200 0 0 1 7.600 2.500c0 5.600-7.600 10.100-7.600 10.100z"/>',
+    bulb: '<path d="M9 17.500h6M10 20.500h4M8.700 14.500a6 6 0 1 1 6.600 0c-.5.400-.8 1-.8 1.600v1.400h-5v-1.400c0-.6-.3-1.200-.8-1.600z"/>',
+    peso: '<path d="M8 20V4h4.700a4.500 4.500 0 0 1 0 9H8M5 7.300h14M5 9.900h14"/>',
+    info: '<circle cx="12" cy="12" r="8.700"/><path d="M12 11.300v4.700M12 8v.05"/>',
+    phone: '<path d="M6.300 3.800h3l1.500 4-2 1.500a12 12 0 0 0 5.900 5.900l1.500-2 4 1.500v3a2 2 0 0 1-2.200 2A16.600 16.600 0 0 1 4.300 6a2 2 0 0 1 2-2.200z"/>'
+  };
+  function icon(n, cls) { return '<svg class="ic ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true">' + IC[n] + "</svg>"; }
+  // call: "elec", "911" or both. tone: 0 fine, 1 check, 2 urgent
+  var G = {
+    leak2: { t: "Electricity is leaking badly", i: "alert", tone: 2, l: "Someone could get a shock. Do this now.", s: ["Keep the kids away from metal appliances like the ref and washing machine.", "Look at your breaker box. If it's wet, don't touch it. Go to step 4.", "If it's dry, turn off the main breaker with dry hands and dry feet. It's usually the biggest switch.", "Call an electrician. Keep the power off until they say it's safe."], a: "When the main breaker is off, the app will say Not connected. That's normal.", c: ["elec"] },
+    leak1: { t: "There's a small electricity leak", i: "alert", tone: 1, l: "One of your appliances or wires may be faulty. Let's find it.", s: ["With dry hands and dry feet, unplug the washing machine. Hold only the plug. Wait one minute.", "Did the warning go away? Then that's the one. Leave it unplugged.", "Still there? Try the same with the water pump or heater, then the ref, then the rest. One at a time.", "Have an electrician check the faulty one, or your wires if nothing cleared it."], a: "If anything tingles when you touch it, stop and turn off the main breaker.", c: ["elec"] },
+    low: { t: "Your power is weak right now", i: "bolt", tone: 1, l: "Weak power can damage anything with a motor.", s: ["Turn off the aircon and the water pump. Unplug the ref if the lights are very dim.", "Ask a neighbor if their lights are dim too.", "If theirs are too, report it to your electric company.", "If it's only your house, call an electrician."], a: "The app will show Steady again when it's safe to plug things back in.", c: ["elec"] },
+    high: { t: "Your power is too strong right now", i: "bolt", tone: 1, l: "This can burn out appliances.", s: ["Unplug the TV, computer, ref and chargers.", "Turn off the aircon.", "Ask a neighbor if they notice it too, then report it to your electric company.", "If it's only your house, call an electrician."], a: "Wait until the app shows Steady before you plug things back in.", c: ["elec"] },
+    offline: { t: "The app can't see your home", i: "off", tone: 1, l: "Your electricity still works as usual. But Hearthline can't warn you about problems until it's back.", s: ["Is the power out? Then the box is off too. It comes back by itself.", "Check that your home Wi-Fi is on and working.", "Look at the Hearthline box. A small light should be on.", "Give it 10 minutes. If it's still not back, call your electrician or installer."], c: ["elec"] },
+    phone: { t: "Your phone has no internet", i: "off", tone: 1, l: "Your home is probably fine. Your phone just can't check.", s: ["Turn on Wi-Fi or mobile data.", "Open Hearthline again."], c: [] },
+    shock: { t: "Someone got a shock", i: "bolt", tone: 2, l: "Don't touch them while they may still be touching the electricity.", s: ["Turn off the main breaker.", "Can't reach it? Push the wire or appliance away from them with something dry that isn't metal, like a wooden broom.", "Call 911.", "If they aren't breathing or moving, tell 911. Start CPR if you know how.", "Take them to a doctor even if they feel fine. A shock can hurt the inside of the body."], c: ["911"] },
+    burn: { t: "Burning smell, smoke or sparks", i: "fire", tone: 2, l: "If you see fire or smoke, take everyone outside first. Then call 911.", s: ["Only a smell? With dry hands, turn off the main breaker.", "Never pour water on anything electrical.", "Leave the power off and call an electrician."], c: ["911", "elec"] },
+    tingle: { t: "An appliance tingles", i: "hand", tone: 1, l: "If you feel a tingle when you touch it, electricity is escaping. Don't wait for it to get worse.", s: ["Stop touching it, and keep the kids away.", "With dry hands, turn off the main breaker. Then unplug that appliance.", "Turn the breaker back on, but leave the appliance unplugged.", "Have it checked before anyone uses it again."], a: "If someone feels unwell after a shock, call 911.", c: ["elec"] },
+    dark: { t: "The lights went out", i: "bulb", tone: 0, l: "First, look outside. Are your neighbors dark too?", s: ["If they are, it's a brownout. Turn off the aircon, ref and TV, and wait a few minutes after the power returns before you turn them on.", "If it's only you, look in the breaker box for a switch that isn't fully on.", "Push that switch all the way off, then on. Do this only once.", "If it goes off again, leave it off and call an electrician."], a: "Smell burning, or is the breaker box hot? Don't touch the switches. Call an electrician.", c: ["elec"] },
+    bill: { t: "My bill is getting high", i: "peso", tone: 0, l: "Let's find what's using the most.", s: ["Open Spending and find your highest day. What was on that day?", "Stand near the Home screen and turn off one thing at a time. When the ring shrinks a lot, you've found a big one.", "Look at Always on in Spending. Unplug what you don't need at night."], c: [] },
+    ring: { t: "What the ring means", i: "info", tone: 0, l: "It shows how much electricity your home is using this very moment.", s: ["A little green: only small things are on.", "A lot of green: something big is on, like an aircon, iron or water heater.", "Orange: something needs checking.", "Red: act now. The app tells you what to do."], c: [] },
+    how: { t: "What Hearthline can do", i: "home", tone: 0, l: "It watches your electricity and tells you when something looks wrong.", s: ["It can show what you're spending.", "It can spot many electricity leaks and weak or strong power.", "It can't turn your power off. Only you or your breaker can.", "It can't see everything. If something smells, sparks or tingles, trust yourself and turn off the main breaker."], a: "You need the app open to see a warning.", c: [] },
+    wire: { t: "Wiring", i: "check", tone: 0, l: "No leaks found right now.", s: ["Hearthline looks for electricity escaping from your wires and appliances. That's what causes shocks.", "If it finds any, this turns orange or red and tells you what to do."], a: "If anything tingles when you touch it, unplug it and call an electrician, even if this is green.", c: [] },
+    wire0: { t: "Wiring isn't being checked yet", i: "info", tone: 0, l: "Your installer still has to finish setting up the leak sensor.", s: ["Until then, the app can't warn you about leaks.", "If anything tingles when you touch it, turn off the main breaker and call an electrician."], c: ["elec"] },
+    pow: { t: "Power supply", i: "check", tone: 0, l: "The power coming into your home is steady.", s: ["Power that's too weak or too strong can damage your ref, aircon and TV.", "If that happens, this turns orange and tells you what to do."], c: [] },
+    pow0: { t: "Power supply isn't being checked yet", i: "info", tone: 0, l: "Your installer still has to connect the power meter.", s: ["After that, the app shows your spending and watches for weak or strong power."], c: [] },
+    box: { t: "Hearthline box", i: "check", tone: 0, l: "It's connected and sending updates.", s: ["Leave it plugged in and leave your Wi-Fi on.", "Don't open the box or your breaker panel. Only an electrician should."], c: [] }
+  };
+  function calls(list) { // big call buttons
+    return list.map(function (c, n) {
+      if (c === "911") return '<a class="cta t2" href="tel:911">' + icon("phone") + "Call 911</a>";
+      return ELEC ? '<a class="cta ' + (n ? "soft" : "") + '" href="tel:' + ELEC.replace(/[^+\d]/g, "") + '">' + icon("phone") + "Call my electrician</a>" : '<button class="cta soft" data-set="elec">Save my electrician\'s number</button>';
+    }).join("");
+  }
+  function openGuide(id) {
+    var g = G[id]; $("gB").className = "blob " + (g.tone === 2 ? "bad" : g.tone ? "warn" : "ok"); $("gB").innerHTML = icon(g.i);
+    set("gT", g.t); set("gL", g.l); set("gA", g.a || ""); $("gC").innerHTML = calls(g.c);
+    var todo = ["wire", "wire0", "pow", "pow0", "box", "ring", "how"].indexOf(id) < 0;
+    $("gS").innerHTML = g.s.map(function (x, i) {
+      return todo ? '<li><button aria-pressed="false"><span class="num"><i>' + (i + 1) + "</i>" + icon("check") + '</span><span class="tx">' + x + "</span></button></li>"
+        : '<li><div class="inf">' + x + "</div></li>"; }).join("");
+    var up = g.c[0] === "911"; $("gS").parentNode.insertBefore($("gC"), up ? $("gS") : null); $("gC").style.marginTop = up ? "18px" : ""; $("gS").classList.toggle("info", !todo); if (!$("guide").open) $("guide").showModal(); $("guide").scrollTop = 0; $("closeGuide").focus({ preventScroll: true });
+  }
 
   // The dial: 108 ticks. Lit ticks = share of today's peak. Ripple speed = watts. One pulse per report from the box.
   var dial = (function () {
@@ -336,8 +465,22 @@
     });
   }
   function fail(e) { if (e.message !== "stale") { err = e; render(); } }
-  function loadLive() { return get("live").then(function (d) { if (live && d && d.ts !== live.ts) dial.pulse(); live = d; loaded = true; err = null; sample(d); render(); }).catch(fail); }
+  function loadLive() { return get("live").then(function (d) { if (live && d && d.ts !== live.ts) dial.pulse(); live = d; loaded = true; err = null; judge(d); sample(d); render(); }).catch(fail); }
   function loadToday() { return range(dayStart()).then(function (a) { today = a; render(); }).catch(fail); }
+  // Yesterday up to this same time, so "less than yesterday" is a fair comparison
+  function loadYday() {
+    var t = Date.now(); if (t - dayStart() < 6 * HOUR) { yday = null; return Promise.resolve(); }
+    return Promise.all([firstReading(dayStart(1), dayStart() - 1), firstReading(t - DAY, t - DAY + 900000)]).then(function (r) {
+      yday = r[0] && r[1] && r[0].ts - dayStart(1) < 900000 ? { k: used(r[0], r[1]), at: t } : null; render();
+    }).catch(fail);
+  }
+  // A warning needs two reports in a row, so a motor starting up doesn't scare anyone. The first report after opening counts at once.
+  var seen = { ts: 0, leak: [0, 0], volt: [0, 0] };
+  function judge(d) {
+    if (!has(d, "ts") || d.ts === seen.ts) return; var first = !seen.ts || d.ts - seen.ts > 60000; seen.ts = d.ts;
+    var now = { leak: !has(d, "leak_ma") ? 0 : d.leak_ma >= 30 ? 2 : d.leak_ma >= 5 ? 1 : 0, volt: !has(d, "v") ? 0 : d.v < 207 ? -1 : d.v > 253 ? 1 : 0 };
+    ["leak", "volt"].forEach(function (k) { var a = seen[k], n = now[k]; if (first || !!n === !!a[1]) a[0] = n; a[1] = n; });
+  }
   function loadMonth() { return firstReading(monthStart()).then(function (p) { monthFirst = p; render(); }).catch(fail); }
   function loadWeek() {
     var days = [6, 5, 4, 3, 2, 1, 0];
@@ -345,95 +488,125 @@
       week = days.map(function (b, i) { return { ts: dayStart(b), first: f[i], next: f[i + 1] || null }; }); render();
     }).catch(fail);
   }
-  function loadAll() { if (!KEY) { render(); return; } loadLive(); loadToday(); loadMonth(); if (view === "history") loadWeek(); }
+  function loadAll() { if (!KEY) { render(); return; } loadLive(); loadToday(); loadMonth(); loadYday(); if (view === "history") loadWeek(); }
 
   // ---------- sums ----------
   function withKwh() { return today.filter(function (p) { return has(p, "kwh"); }); }
   function used(a, b) { return has(a, "kwh") && has(b, "kwh") && b.kwh >= a.kwh ? b.kwh - a.kwh : null; }
   function online() { return has(live, "ts") && Date.now() - live.ts <= OFFLINE_MS; }
 
-  function gauge(id, val, unit, dec, pos, text, cls, empty) {
-    var n = $(id + "N"), none = val === null; n.className = none ? "n word" : "n";
-    if (none) { delete tw[id + "X"]; n.textContent = empty; }
-    else { if (!$(id + "X")) n.innerHTML = '<span id="' + id + 'X"></span><small>' + unit + "</small>"; roll(id + "X", val, function (x) { return fmt(x, dec); }); }
-    $(id + "G").className = "gauge" + (none ? " none" : cls === "ok" ? "" : " " + cls); $(id + "G").lastElementChild.style.left = Math.max(3, Math.min(97, pos)) + "%";
-    set(id + "S", text); $(id + "S").className = "st " + (none ? "" : cls); $(id + "S").style.cssText = none ? "font-weight:400;color:var(--ink2)" : "";
+  function near(n, step) { return Math.round(n / step) * step; }
+  function mood(on) { // the one thing she needs to know
+    var w = on && has(live, "w") ? live.w : null, use = w === null ? "" : (w < 300 ? "You're using a little power" : w < 1500 ? "You're using a normal amount of power" : "Something big is on") + (RATE ? ", about " + peso(w / 1000 * RATE, w / 1000 * RATE < 10 ? 2 : 0) + " an hour" : "");
+    if (!KEY) return { i: "home", w: "Welcome", s: "Let's link your Hearthline box", dim: 1, act: ["Open your Hearthline link", "Your installer gives you a private link. Open it once on this phone and you're set.", "I have a box key", "settings"] };
+    if (!has(live, "ts") && !loaded) return err ? { i: "off", w: "No internet", s: "Check your phone's Wi-Fi or data", dim: 1, g: "phone" } : { i: "home", w: "One moment", s: "Checking on your home", dim: 1 };
+    if (!has(live, "ts")) return { i: "plug", w: "Almost there", s: "Plug in your Hearthline box", dim: 1 };
+    if (!on && err) return { i: "off", w: "No internet", s: "Check your phone's Wi-Fi or data", dim: 1, g: "phone" };
+    if (!on) return { i: "off", w: "Not connected", s: "Last update " + ago(live.ts), dim: 1, g: "offline", act: ["Is the power out?", "Hearthline can't see your home right now. It may be a brownout or your Wi-Fi.", "Show me what to check", "offline", 0] };
+    var k = seen.leak[0], v = seen.volt[0];
+    if (k === 2) return { i: "alert", w: "Act now", s: "Electricity is leaking badly", tone: 2, g: "leak2", act: ["Someone could get a shock", "Keep everyone away from metal appliances.", "Show me what to do", "leak2", 2] };
+    if (k === 1) return { i: "alert", w: "Needs a check", s: "There's a small electricity leak", tone: 1, g: "leak1", act: ["Let's find the leak", "One of your appliances may be faulty. It takes a few minutes to find which.", "Show me what to do", "leak1", 1] };
+    if (v) return { i: "bolt", w: v < 0 ? "Weak power" : "Power too strong", s: "This can damage your appliances", tone: 1, g: v < 0 ? "low" : "high", act: ["Protect your appliances", v < 0 ? "Turn off big appliances until the power is steady again." : "Unplug what you can until the power is steady again.", "Show me what to do", v < 0 ? "low" : "high", 1] };
+    if (w === null) return { i: "home", w: "Almost ready", s: "A few steps left", g: "ring" };
+    if (!has(live, "leak_ma") || !has(live, "v")) return { i: "bolt", w: "Power is on", s: use, g: "ring" };
+    return { i: "check", w: "All good", s: use, g: "ring" };
+  }
+  function ago(ts) { return ts >= dayStart() ? "at " + clock(ts) : "on " + new Date(ts).toLocaleDateString("en-PH", { month: "long", day: "numeric" }); }
+  var was = {};
+  function light(id, cls, ic, text) { // a Home check row; the badge pops only when it changes
+    var k = cls + ic, b = $(id + "B"); if (was[id] !== k) { b.className = "blob " + cls; b.innerHTML = icon(ic); if (was[id] && !calm.matches) { void b.offsetWidth; b.classList.add("in"); } was[id] = k; }
+    set(id + "S", text);
   }
 
   // ---------- render ----------
   function render() {
-    var on = online(), dot = $("dot"), st;
-    if (!KEY) { dot.className = "dot"; st = "No box"; }
-    else if (on) { dot.className = "dot live"; st = "Live"; }
-    else if (has(live, "ts")) { dot.className = "dot off"; st = "Offline"; }
-    else if (err) { dot.className = "dot off"; st = "No connection"; }
-    else { dot.className = "dot"; st = loaded ? "Waiting" : "Connecting"; }
-    set("stat", st);
+    var on = online(), hr = new Date().getHours(), m = mood(on), tone = m.tone || 0;
+    set("hi", (hr < 5 ? "Hello" : hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening") + (NAME ? ", " + NAME : ""));
+    var w = on && has(live, "w") ? live.w : null, peak = today.reduce(function (a, p) { return has(p, "w") && p.w > a ? p.w : a; }, 0);
+    dial.set({ level: w ? Math.min(1, w / Math.max(peak, w, 500)) : 0, power: w ? Math.min(1, Math.sqrt(w / 3200)) : on ? .06 : 0, awake: on ? 1 : 0, alert: tone });
+    $("hero").className = "hero" + (tone ? " t" + tone : "") + (m.dim ? " dim" : ""); $("hero").disabled = !m.g; $("hero").onclick = m.g ? function () { dial.tap(); setTimeout(function () { openGuide(m.g); }, calm.matches ? 0 : 180); } : null;
+    if (was.mark !== m.i) { was.mark = m.i; $("mark").innerHTML = icon(m.i, "mark"); } set("word", m.w); set("say", m.s);
 
-    var w = on && has(live, "w") ? live.w : null, peak = today.reduce(function (m, p) { return has(p, "w") && p.w > m ? p.w : m; }, 0);
-    var leak = on && has(live, "leak_ma") ? live.leak_ma : null;
-    dial.set({ level: w ? Math.min(1, w / Math.max(peak, w, 500)) : 0, power: w ? Math.min(1, Math.sqrt(w / 3200)) : on ? .06 : 0, awake: on ? 1 : 0, alert: leak === null ? 0 : leak >= 30 ? 2 : leak >= 5 ? 1 : 0 });
-    var word = w === null, inPeso = asPeso && RATE; $("wattsBox").classList.toggle("word", word); $("under").classList.toggle("dim", word);
-    if (word) {
-      set("lead", ""); still("watts", !KEY ? "Hello" : on ? "Ready" : has(live, "ts") ? "Offline" : loaded ? "Waiting" : err ? "No internet" : "Hello");
-      set("under", !KEY ? "Link your box to begin" : on ? "Connect the power meter to see your watts" : has(live, "ts") ? "Last heard from at " + clock(live.ts) : loaded ? "Plug in your box" : err ? "It keeps trying" : "Finding your box");
-    } else {
-      set("lead", inPeso ? "Costing you" : "Using now"); set("unit", inPeso ? "/hr" : "W");
-      if (inPeso) roll("watts", w / 1000 * RATE, function (n) { return peso(n, 2); }); else roll("watts", w, function (n) { return fmt(n); });
-      set("under", inPeso ? fmt(w) + " W" : RATE ? peso(w / 1000 * RATE, 2) + " an hour" : peak >= 500 ? "Today's peak was " + fmt(peak) + " W" : "Right now");
+    var a = m.act || (w !== null && !RATE ? ["Want to see this in pesos?", "Copy two numbers from your last electric bill.", "Add my bill", "settings", 0] : null);
+    $("act").hidden = !a; if (a) { set("actT", a[0]); set("actS", a[1]); set("actB", a[2]); $("actB").className = "cta" + (a[4] ? " t" + a[4] : ""); $("actB").onclick = function () { if (a[3] === "settings") { show("settings"); if (!KEY) $("pro").open = true; else $("bill").focus(); } else openGuide(a[3]); }; }
+
+    // Setup list, only until the meter gives its first reading
+    var f = withKwh()[0], d = used(f, live), wait = !!KEY && on && w === null && d === null; $("setup").hidden = !wait; $("spend").hidden = $("hchk").hidden = !KEY || wait;
+    if (wait) {
+      var L = [["Box connected", "Done", 1], ["Power meter", "Your electrician connects this", 0], ["Leak check", has(live, "leak_ma") ? "Done" : "Your installer tests this", has(live, "leak_ma")], ["Your last bill", RATE ? "Done" : "Tap to add it, so you see pesos", !!RATE, "settings"]];
+      var h = L.map(function (x, i) { var tag = x[3] && !x[2] ? "button" : "div"; return "<" + tag + ' class="row"' + (x[3] && !x[2] ? " data-set=\"bill\"" : "") + '><span class="chk"><span class="blob ' + (x[2] ? "ok" : "") + '">' + (x[2] ? icon("check") : '<b style="font:700 17px var(--round)">' + (i + 1) + "</b>") + "</span><span>" + x[0] + '<span class="sub">' + x[1] + "</span></span></span></" + tag + ">"; }).join("");
+      if (was.setup !== h) { was.setup = h; $("setup").innerHTML = h; }
     }
 
-    // One card, only when something needs doing
-    var t = "", s = "", go = null;
-    if (!KEY) { t = "Link your box"; s = "Paste your box key in Settings."; go = "settings"; }
-    else if (has(live, "ts") && !on) { t = "Your box stopped reporting"; s = "Check that it has power and your Wi-Fi is on."; }
-    else if (leak !== null && leak >= 5) { t = leak >= 30 ? "Dangerous leak" : "Possible leak"; s = fmt(leak, 1) + " mA is escaping your wiring. " + (leak >= 30 ? "Call an electrician now." : "Have an electrician check it soon."); }
-    else if (on && w !== null && !RATE) { t = "Add your electricity rate"; s = "See your power use in pesos."; go = "settings"; }
-    $("note").hidden = !t; set("noteT", t); set("noteS", s); $("note").onclick = go ? function () { show(go); } : null;
-    $("note").disabled = !go; $("noteC").style.display = go ? "" : "none";
-
-    var f = withKwh()[0], d = used(f, live), full = f && f.ts - dayStart() < 600000, h = d === null ? 0 : (live.ts - f.ts) / HOUR, est = h >= 1 && full ? d / h * 24 : null;
     var unit = RATE ? function (n) { return peso(n); } : function (n) { return fmt(n, 1) + " kWh"; }, q = RATE || 1;
     if (d === null) still("day", "–"); else roll("day", d * q, unit);
-    if (est === null) still("pace", "–"); else roll("pace", est * q, unit);
-    $("bar").style.transform = "translateX(" + (est ? Math.min(100, d / est * 100) - 100 : -101) + "%)";
-    set("dayS", d === null ? "Starts when the power meter is connected" : (RATE ? fmt(d, 1) + " kWh since " : "Since ") + (full ? "midnight" : clock(f.ts)) + (est === null ? "" : ", at today's pace"));
+    var k = used(monthFirst, live), hrs = k === null ? 0 : (live.ts - monthFirst.ts) / HOUR, n = new Date();
+    set("monK", n.toLocaleDateString("en-PH", { month: "long" }));
+    if (k === null) { still("mon", "–"); set("monX", "Starts with the meter"); }
+    else if (hrs >= 48) { var e = k / hrs * 24 * new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate() * q; roll("mon", RATE ? near(e, e < 1000 ? 10 : 50) : e, unit); set("monX", "likely total"); }
+    else { roll("mon", k * q, unit); set("monX", "so far"); }
+    var tell = "";
+    if (on && d !== null && yday && yday.k > .3 && Date.now() - yday.at < 1500000) {
+      var gap = d - yday.k, big = Math.abs(gap) > yday.k * .1;
+      tell = !big ? "About the same as yesterday by this time." : (RATE ? peso(Math.abs(gap) * RATE) : fmt(Math.abs(gap), 1) + " kWh") + (gap < 0 ? " less than yesterday by this time. Nice." : " more than yesterday by this time.");
+    }
+    $("tell").hidden = !tell; set("tell", tell);
 
-    var v = on && has(live, "v") ? live.v : null, vb = v !== null && (v < 207 || v > 253);
-    gauge("volt", v, "V", 0, v === null ? 0 : (v - 180), v === null ? "207 to 253 V is normal" : v < 207 ? "Low" : v > 253 ? "High" : "Normal", vb ? "bad" : "ok", "No meter yet");
-    gauge("leak", leak, "mA", 1, leak === null ? 0 : leak < 5 ? leak * 10 : 50 + (leak - 5) * 2, leak === null ? "Under 5 mA is normal" : leak >= 30 ? "Danger" : leak >= 5 ? "Watch" : "Normal", leak >= 30 ? "bad" : leak >= 5 ? "warn" : "ok", on && has(live, "leak_raw") ? "Not calibrated" : "No reading");
+    var lk = on && has(live, "leak_ma"), vk = on && has(live, "v"), sl = seen.leak[0], sv = seen.volt[0];
+    if (!on) { light("cWire", "", "info", "Can't check right now"); light("cPow", "", "info", "Can't check right now"); }
+    else {
+      if (!lk) light("cWire", "", "info", "Not checked yet"); else light("cWire", sl === 2 ? "bad" : sl ? "warn" : "ok", sl ? "alert" : "check", sl === 2 ? "Dangerous leak" : sl ? "Small leak found" : "No leaks found");
+      if (!vk) light("cPow", "", "info", "Not checked yet"); else light("cPow", sv ? "warn" : "ok", sv ? "bolt" : "check", sv < 0 ? "Weak right now" : sv ? "Too strong right now" : "Steady");
+    }
+    light("cBox", on ? "ok" : has(live, "ts") && !err ? "warn" : "", on ? "check" : "off", on ? "Connected" : !KEY ? "Not linked yet" : has(live, "ts") && !err ? "Not connected" : "Checking");
+    $("cWire").onclick = function () { openGuide(!on ? (err ? "phone" : "offline") : !lk ? "wire0" : sl === 2 ? "leak2" : sl ? "leak1" : "wire"); };
+    $("cPow").onclick = function () { openGuide(!on ? (err ? "phone" : "offline") : !vk ? "pow0" : sv < 0 ? "low" : sv ? "high" : "pow"); };
+    $("cBox").onclick = function () { openGuide(on ? "box" : err ? "phone" : "offline"); };
 
     if (view === "history") renderHistory(d);
-    set("iStat", on ? "Live" : has(live, "ts") ? "Offline since " + clock(live.ts) : st);
+    // Installer readings
+    set("iW", w === null ? "–" : fmt(w) + " W"); set("iV", vk ? fmt(live.v) + " V" : "–"); set("iL", lk ? fmt(live.leak_ma, 1) + " mA" : on && has(live, "leak_raw") ? "Not calibrated" : "–");
+    var bl = base(); set("iB", bl === null ? "–" : fmt(bl) + " W");
     set("iWifi", on && has(live, "rssi") ? (live.rssi > -60 ? "Strong" : live.rssi > -72 ? "Good" : live.rssi > -82 ? "Weak" : "Very weak") : "–");
     var u = on && has(live, "up_s") ? live.up_s : null;
     set("iUp", u === null ? "–" : u < 3600 ? Math.max(1, Math.round(u / 60)) + " min" : u < 86400 ? fmt(u / 3600, 1) + " hours" : fmt(u / 86400, 1) + " days");
+    set("rateS", RATE ? "Got it. That's about ₱" + fmt(RATE, 2) + " for each kWh." : "Both numbers are on the bill. Hearthline uses them to show everything in pesos.");
     if ($("test").open) renderTest();
+  }
+  function base() { // lowest steady use between 1 and 5 AM
+    var m = dayStart(), a = today.filter(function (p) { return has(p, "w") && p.ts >= m + HOUR && p.ts < m + 5 * HOUR; }).map(function (p) { return p.w; }).sort(function (x, y) { return x - y; });
+    return a.length >= 30 ? a[Math.floor(a.length * .1)] : null;
   }
 
   function renderHistory(d) {
     if (touching) return; var U = RATE ? function (n) { return peso(n); } : function (n) { return fmt(n, 1) + " kWh"; }, Q = RATE || 1;
     if (span === "day") {
       var pts = today.filter(function (p) { return has(p, "w"); });
-      if (d === null) still("chB", "–"); else roll("chB", d * Q, U); set("chS", d === null ? "No meter readings today" : "Used so far today");
+      if (d === null) still("chB", "–"); else roll("chB", d * Q, U); set("chS", d === null ? "Nothing to show yet today" : "spent so far today");
       dayChart(pts);
     } else {
       var v = (week || []).map(function (x, i) { var e = i === 6 ? live : x.next; return { ts: x.ts, k: used(x.first, e) }; });
       var got = v.filter(function (x) { return x.k !== null; }), sum = got.reduce(function (a, x) { return a + x.k; }, 0);
-      if (got.length) roll("chB", sum * Q, U); else still("chB", "–"); set("chS", got.length ? "Used in the last 7 days" : week ? "No meter readings this week" : "Loading");
+      if (got.length) roll("chB", sum * Q, U); else still("chB", "–"); set("chS", got.length ? "spent in the last 7 days" : week ? "Nothing to show yet this week" : "Loading");
       weekChart(v);
     }
     if (span === "day" ? loaded : week) fresh = false;
-    var m = dayStart(), dawn = today.filter(function (p) { return has(p, "w") && p.ts >= m + HOUR && p.ts < m + 5 * HOUR; }).map(function (p) { return p.w; }).sort(function (a, b) { return a - b; });
-    if (dawn.length >= 30) {
-      var b = dawn[Math.floor(dawn.length * .1)]; reading("base", fmt(b), "W");
-      set("baseS", RATE ? "Runs day and night, about " + peso(b / 1000 * 720 * RATE) + " a month" : "Runs day and night");
-    } else { reading("base", "–"); set("baseS", "Measured overnight, from 1 to 5 AM"); }
-    var k = used(monthFirst, live);
-    if (k !== null) {
-      reading("mon", money(k)); var hrs = (live.ts - monthFirst.ts) / HOUR, n = new Date();
-      set("monS", hrs >= 24 ? "On track for " + money(k / hrs * 24 * new Date(n.getFullYear(), n.getMonth() + 1, 0).getDate()) : "Forecast after a full day");
-    } else { reading("mon", "–"); set("monS", "Starts with the first meter reading"); }
+    var tip = "";
+    if (span === "week") {
+      var full = (week || []).map(function (x, i) { return i < 6 ? { ts: x.ts, k: used(x.first, x.next) } : null; }).filter(function (x) { return x && x.k !== null; });
+      if (full.length >= 3) {
+        var top = full.reduce(function (a, x) { return x.k > a.k ? x : a; }), avg = full.reduce(function (a, x) { return a + x.k; }, 0) / full.length, dn = new Date(top.ts).toLocaleDateString("en-PH", { weekday: "long" });
+        tip = top.k > avg * 1.15 ? dn + " was your highest day, at " + money(top.k) + ". What was on that day?" : "Your days are about the same, around " + money(avg) + " each.";
+      }
+    } else {
+      var by = {}; today.forEach(function (p) { if (has(p, "w")) { var h = new Date(p.ts).getHours(), b = by[h] || (by[h] = [0, 0]); b[0] += p.w; b[1]++; } });
+      var hs = Object.keys(by).filter(function (h) { return by[h][1] >= 20; });
+      if (hs.length >= 3) { var H = +hs.reduce(function (a, h) { return by[h][0] / by[h][1] > by[a][0] / by[a][1] ? h : a; }), kw = by[H][0] / by[H][1] / 1000; tip = "You used the most around " + (H % 12 || 12) + (H < 12 ? " AM" : " PM") + ", about " + money(kw) + " in that hour."; }
+    }
+    $("ins").hidden = !tip; set("insT", tip);
+    var bw = base();
+    if (bw === null) { set("baseT", "This shows what your home uses while everyone sleeps."); set("baseS", "It appears after the box has been on overnight."); }
+    else { set("baseT", "Things that never turn off cost you about " + money(near(bw / 1000 * 720, RATE ? .01 : 1)) + " a month."); set("baseS", "That's usually the ref, Wi-Fi, and anything left plugged in. Unplug the TV and chargers at bedtime to bring it down."); }
   }
 
   var NO = function (W, H, t) { return '<text x="' + W / 2 + '" y="' + H / 2 + '" text-anchor="middle" style="font-size:15px">' + t + "</text>"; };
@@ -461,10 +634,10 @@
         if (px === null) { $("curL").setAttribute("d", ""); $("curC").setAttribute("cx", z[0]); $("curC").setAttribute("cy", z[1]); return null; }
         var i = P.reduce(function (b, q, j) { return Math.abs(q[0] - px) < Math.abs(P[b][0] - px) ? j : b; }, 0);
         $("curL").setAttribute("d", "M" + P[i][0] + " " + T + "V" + B); $("curC").setAttribute("cx", P[i][0]); $("curC").setAttribute("cy", P[i][1]);
-        return [fmt(pts[i].w) + " W", "Around " + clock(pts[i].ts) + (RATE ? ", " + peso(pts[i].w / 1000 * RATE, 2) + " an hour" : "")];
+        return [RATE ? peso(pts[i].w / 1000 * RATE, 2) : fmt(pts[i].w) + " W", (RATE ? "an hour, around " : "around ") + clock(pts[i].ts)];
       };
     } else out += NO(W, B + T, "Nothing to show yet");
-    $("chart").innerHTML = svg(W, H, "Power use through the day" + (pk ? ". Peak " + fmt(pk) + " watts" : ""), out);
+    $("chart").innerHTML = svg(W, H, "Spending through the day", out);
   }
   function weekChart(v) {
     var W = 340, H = 196, B = 168, T = 28, mx = v.reduce(function (a, q) { return Math.max(a, q.k || 0); }, 0), s = W / 7, out = '<path d="M0 ' + B + "H" + W + '" stroke="var(--hair)"/>', a = fresh && week && !calm.matches;
@@ -474,11 +647,11 @@
       out += '<text x="' + X + '" y="' + (H - 6) + '" text-anchor="middle">' + new Date(q.ts).toLocaleDateString("en-PH", { weekday: "short" }) + "</text>";
     });
     if (!mx) out += NO(W, B + T, week ? "Nothing to show yet" : "Loading");
-    $("chart").innerHTML = svg(W, H, "Power use per day", out);
+    $("chart").innerHTML = svg(W, H, "Spending per day", out);
     scrub = !mx ? null : function (px) {
       var i = px === null ? 6 : Math.max(0, Math.min(6, Math.floor(px / s))); $("chart").querySelectorAll(".b").forEach(function (r) { r.setAttribute("opacity", +r.dataset.i === i ? 1 : .5); });
       if (px === null) return null; var q = v[i];
-      return [q.k === null ? "–" : money(q.k), (i === 6 ? "Today" : new Date(q.ts).toLocaleDateString("en-PH", { weekday: "long", month: "short", day: "numeric" })) + (q.k !== null && RATE ? ", " + fmt(q.k, 1) + " kWh" : "")];
+      return [q.k === null ? "–" : money(q.k), (i === 6 ? "Today" : new Date(q.ts).toLocaleDateString("en-PH", { weekday: "long", month: "short", day: "numeric" }))];
     };
   }
   // Slide a finger along the chart to read any moment
@@ -537,64 +710,82 @@
   $("steps").innerHTML = STEPS.map(function (s) { return '<div class="row"><div>' + s[1] + '<span class="sub">' + s[2] + '</span></div><button class="pill" id="rec-' + s[0] + '" aria-label="Record: ' + s[1].slice(3) + '"><span id="lab-' + s[0] + '">Record</span></button></div>'; }).join("");
   STEPS.forEach(function (s) { $("rec-" + s[0]).onclick = function () { rec = { id: s[0], v: [] }; renderTest(); }; });
   $("openTest").onclick = function () { $("test").showModal(); renderTest(); loadLive(); };
-  function lower(from) {
-    var t = $("test"); if (calm.matches) { t.close(); return; }
+  function lower(t, from) {
+    if (calm.matches) { t.close(); return; }
     t.animate([{ transform: "translateY(" + (from || 0) + "px)" }, { transform: "translateY(100%)" }], { duration: 260, easing: "cubic-bezier(.4,0,.9,.6)" }).onfinish = function () { t.style.transform = ""; t.close(); };
   }
-  $("closeTest").onclick = function () { lower(0); };
-  (function () { // drag the sheet down to close it
-    var h = document.querySelector(".sheet-top"), y0 = null, dy = 0, t = $("test");
+  $("closeTest").onclick = function () { lower($("test")); }; $("closeGuide").onclick = function () { lower($("guide")); };
+  [$("test"), $("guide")].forEach(function (t) { // drag a sheet down, or tap above it, to close
+    var h = t.querySelector(".sheet-top"), y0 = null, dy = 0;
     h.onpointerdown = function (e) { if (e.target.closest("button")) return; y0 = e.clientY; dy = 0; h.setPointerCapture(e.pointerId); };
     h.onpointermove = function (e) { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); t.style.transform = "translateY(" + dy + "px)"; };
     h.onpointerup = h.onpointercancel = function () {
-      if (y0 === null) return; y0 = null; if (dy > 110) { lower(dy); return; }
+      if (y0 === null) return; y0 = null; if (dy > 110) { lower(t, dy); return; }
       if (dy && !calm.matches) t.animate([{ transform: "translateY(" + dy + "px)" }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,1.32,.45,1)" }); t.style.transform = "";
     };
-  })();
+    t.addEventListener("click", function (e) { if (e.target === t && e.clientY < t.getBoundingClientRect().top) lower(t); });
+  });
   $("test").onclose = function () { rec = null; };
-  $("test").onclick = function (e) { var r = $("test").getBoundingClientRect(); if (e.target === $("test") && e.clientY < r.top) lower(0); };
+  $("gS").onclick = function (e) { var b = e.target.closest("button[aria-pressed]"); if (b) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); };
   $("resetTest").onclick = function () { res = {}; rec = null; store.set("hl_test", "{}"); renderTest(); };
   $("fanW").value = store.get("hl_fanw") || "";
   $("fanW").oninput = function () { store.set("hl_fanw", $("fanW").value); renderTest(); };
 
   // ---------- navigation and settings ----------
-  var NAMES = { today: "Hearthline", history: "History", settings: "Settings" };
+  var NAMES = { today: "Hearthline", history: "Spending", help: "Help", settings: "Settings" };
   function bar() { $("nav").classList.toggle("on", window.scrollY > 44); }
   var ORDER = Object.keys(NAMES);
   function show(v) {
     var dir = Math.sign(ORDER.indexOf(v) - ORDER.indexOf(view)); view = v; fresh = true; touching = false; Object.keys(NAMES).forEach(function (n) { $("v-" + n).hidden = n !== v; });
     document.querySelectorAll(".tabs button").forEach(function (b) { if (b.dataset.v === v) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
     $("nav").textContent = NAMES[v]; window.scrollTo(0, 0); bar();
-    var i = ORDER.indexOf(v); $("tabT").style.transform = "translateX(" + i * 100 + "%)";
+    var i = ORDER.indexOf(v); $("tabT").classList.toggle("no", i > 2); if (i < 3) $("tabT").style.transform = "translateX(" + i * 100 + "%)";
     if (dir && !calm.matches) $("v-" + v).animate([{ opacity: 0, transform: "translateX(" + dir * 34 + "px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)" });
     dial.go();
-    if (v === "history" && KEY) loadWeek(); render();
+    if (v === "history" && KEY) loadWeek(); if (v === "help") renderHelp(); render();
   }
+  function renderHelp() {
+    $("helpCall").innerHTML = calls(["elec"]);
+    var row = function (id) { var g = G[id]; return '<button class="row" data-g="' + id + '"><span class="chk"><span class="blob ' + (g.tone === 2 ? "bad" : g.tone ? "warn" : "ok") + '">' + icon(g.i) + "</span><span>" + g.t + '</span></span><svg class="chev" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button>'; };
+    $("helpE").innerHTML = ["shock", "burn"].map(row).join(""); $("helpP").innerHTML = ["tingle", "dark", "offline", "bill"].map(row).join(""); $("helpK").innerHTML = ["how", "ring"].map(row).join("");
+  }
+  $("gear").onclick = function () { show("settings"); };
+  document.addEventListener("click", function (e) {
+    var g = e.target.closest("[data-g]"), s = e.target.closest("[data-set]"); if (g) openGuide(g.dataset.g);
+    if (s) { if ($("guide").open) $("guide").close(); show("settings"); $(s.dataset.set).focus(); }
+  });
   document.querySelectorAll(".tabs button").forEach(function (b) { b.onclick = function () { show(b.dataset.v); }; });
   window.addEventListener("scroll", bar, { passive: true });
-  function pick(s) { if (s !== span) fresh = true; span = s; touching = false; $("segT").style.transform = s === "week" ? "translateX(100%)" : ""; $("segD").setAttribute("aria-selected", s === "day"); $("segW").setAttribute("aria-selected", s === "week"); render(); }
+  function pick(s) { if (s !== span) fresh = true; span = s; touching = false; $("segT").style.transform = s === "day" ? "translateX(100%)" : ""; $("segD").setAttribute("aria-selected", s === "day"); $("segW").setAttribute("aria-selected", s === "week"); render(); }
   $("segD").onclick = function () { pick("day"); }; $("segW").onclick = function () { pick("week"); };
 
   var tt; function toast(m) { set("toast", m); $("toast").classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { $("toast").classList.remove("on"); }, 1900); }
-  $("rate").value = RATE || ""; $("key").value = KEY;
-  $("rate").onchange = function () {
-    var raw = $("rate").value.trim(), n = num(raw);
-    if (raw && !n) { toast("Enter a number, like 12.50"); $("rate").value = RATE || ""; return; }
-    RATE = n; store.set("hl_rate", n || ""); render(); toast(n ? "Rate saved" : "Rate cleared");
+  $("key").value = KEY; $("name").value = NAME; $("elec").value = ELEC; $("bill").value = store.get("hl_bill") || ""; $("bkwh").value = store.get("hl_bkwh") || "";
+  $("name").onchange = function () { NAME = $("name").value.trim(); $("name").value = NAME; store.set("hl_name", NAME); render(); toast(NAME ? "Hi, " + NAME : "Name removed"); };
+  $("elec").onchange = function () {
+    var v = $("elec").value.trim(); if (v && !/^\+?[\d\s()-]{7,20}$/.test(v)) { toast("That number doesn't look right"); $("elec").value = ELEC; return; }
+    ELEC = v; store.set("hl_elec", v); toast(v ? "Number saved" : "Number removed");
+  };
+  function big(v) { return num(String(v).replace(/[₱\s]/g, "").replace(/,(?=\d{3}(\D|$))/g, "")); } // 2,500.75 -> 2500.75
+  $("bill").onchange = $("bkwh").onchange = function () {
+    var a = big($("bill").value), k = big($("bkwh").value), r = a && k ? a / k : null;
+    if (!$("bill").value.trim() && !$("bkwh").value.trim()) { RATE = null; ["hl_rate", "hl_bill", "hl_bkwh"].forEach(function (x) { store.set(x, ""); }); render(); return; }
+    if (!r) { if ($("bill").value.trim() && $("bkwh").value.trim()) toast("Use numbers only, like 2500"); return; }
+    if (r < 4 || r > 40) { toast("Please check those two numbers"); return; } // a home rate in pesos per kWh is never outside this
+    RATE = r; store.set("hl_rate", r); store.set("hl_bill", $("bill").value.trim()); store.set("hl_bkwh", $("bkwh").value.trim()); render(); toast("Saved. Now it's in pesos");
   };
   $("key").onchange = function () {
     var k = $("key").value.trim(), m = k.match(/k=([a-f0-9]{32,})/i); if (m) k = m[1];
     if (k && !/^[a-f0-9]{32,}$/i.test(k)) { toast("That key isn't valid"); $("key").value = KEY; return; }
     $("key").value = k; if (k === KEY) return;
-    KEY = k; store.set("hl_key", k); live = null; loaded = false; today = []; monthFirst = null; week = null; err = null; sig = []; loadAll(); toast(k ? "Box linked" : "Box removed");
+    KEY = k; store.set("hl_key", k); live = null; loaded = false; today = []; monthFirst = null; week = null; err = null; sig = []; loadAll(); seen = { ts: 0, leak: [0, 0], volt: [0, 0] }; yday = null; toast(k ? "Box linked" : "Box removed");
   };
   document.querySelectorAll("main input, #fanW").forEach(function (i) { i.onkeydown = function (e) { if (e.key === "Enter") i.blur(); }; });
   $("showKey").onclick = function () { var h = $("key").classList.toggle("secret"); set("showKey", h ? "Show key" : "Hide key"); };
 
-  $("hero").onclick = function () { if (!KEY) { show("settings"); return; } dial.tap(); if (online() && has(live, "w")) { if (!RATE) { toast("Add your rate in Settings to see pesos"); return; } asPeso = !asPeso; store.set("hl_peso", asPeso ? "1" : "0"); still("watts", ""); tw.watts = null; render(); } };
   show("today"); loadAll();
   var every = function (ms, f) { setInterval(function () { if (KEY && !document.hidden) f(); }, ms); };
-  every(3000, loadLive); every(60000, loadToday); every(600000, loadMonth); every(120000, function () { if (view === "history") loadWeek(); });
+  every(3000, loadLive); every(60000, loadToday); every(600000, function () { loadMonth(); loadYday(); }); every(120000, function () { if (view === "history") loadWeek(); });
   setInterval(render, 15000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) { loadAll(); dial.go(); } });
 })();
