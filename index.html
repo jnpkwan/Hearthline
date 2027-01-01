@@ -215,6 +215,7 @@
   .spend { padding: 0; background: none; border-radius: 0; } .spend .two { gap: 12px; } .spend .two > div { padding: 15px 17px 16px; border-radius: 26px; background: var(--sunny); color: var(--sunny-ink); } .spend .two > div + div { background: var(--mint); color: var(--mint-ink); }
   .spend .k, .spend .x, .spend .v, .spend .v.g { color: inherit; } .spend .k { font-weight: 700; } .spend .x { opacity: .86; font-weight: 600; } .spend .v { font-size: 38px; font-weight: 800; }
   .spend .tell { display: flex; align-items: center; gap: 11px; border: 0; margin: 12px 0 0; padding: 14px 17px; border-radius: 22px; background: var(--card); font-size: 17px; font-weight: 600; } .tell svg { flex: none; width: 27px; height: 27px; }
+  .trio.duo { grid-template-columns: 1fr 1fr !important; }
   .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); gap: 10px; } .trio button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 15px 7px 14px; border-radius: 24px; background: var(--card); text-align: center; font-weight: 700; transition: transform .3s var(--spring); } .trio button:active { transform: scale(.95); }
   .trio .blob { width: 50px; height: 50px; margin-bottom: 7px; } .trio .blob svg { width: 27px; height: 27px; stroke-width: 2.6; } .trio .sub { font-size: 14px; font-weight: 500; line-height: 1.22; color: var(--ink2); text-wrap: balance; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; } .tiles button { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 16px; min-height: 122px; padding: 16px; border-radius: 26px; text-align: left; font-size: 18px; font-weight: 700; line-height: 1.18; background: var(--tb); color: var(--ti); transition: transform .3s var(--spring); } .tiles button:active { transform: scale(.96); } .tiles svg { width: 34px; height: 34px; stroke-width: 2.1; }
@@ -317,7 +318,7 @@
       <button class="row" data-doc="privacy"><span>Privacy</span><svg class="chev" aria-hidden="true" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button>
       <button class="row" data-doc="about"><span>About and safety</span><svg class="chev" aria-hidden="true" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></button>
     </div>
-    <details class="pro card list" id="pro"><summary class="row"><span>For the installer<span class="sub">Readings, sensor test and Beacon key</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></summary>
+    <details class="pro card list" id="pro"><summary class="row"><span>For the installer<span class="sub">Readings and Beacon key</span></span><svg class="chev" aria-hidden="true" viewBox="0 0 8 13"><path d="M1.5 1.5 6.5 6.5 1.5 11.5"/></svg></summary>
       <div class="row"><span>Power</span><span class="r" id="iW"></span></div>
       <div class="row"><span>Voltage</span><span class="r" id="iV"></span></div>
       <div class="row"><span>Leakage</span><span class="r" id="iL"></span></div>
@@ -389,7 +390,7 @@
   var DB = "https://hearthline-ph-default-rtdb.asia-southeast1.firebasedatabase.app";
   var OFFLINE_MS = 45000, DAY = 86400000, HOUR = 3600000;
   var $ = function (id) { return document.getElementById(id); };
-  var VERSION = "1.2", UA = navigator.userAgent;
+  var VERSION = "1.3", LEAKS = false /* version two: set to true to bring leak checking back */, UA = navigator.userAgent;
   var IOS = /iPhone|iPad|iPod/.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), INAPP = /FBAN|FBAV|FB_IAB|Messenger|Instagram|Viber|Line\//i.test(UA);
   var installed = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   var DEMO = location.hash === "#demo", mem = { hl_rate: "12.5", hl_bill: "2,500", hl_bkwh: "200", hl_ok: "1" };
@@ -488,8 +489,8 @@
     tingle: { t: "An appliance tingles", i: "hand", tone: 1, l: "If you feel a tingle when you touch it, electricity is escaping from it.", s: ["Stop touching it, and keep the kids away.", "Call an electrician today. Don't use it until they've checked it."], a: "If someone feels unwell after a shock, call 911.", c: ["elec"] },
     dark: { t: "The lights went out", i: "bulb", tone: 0, l: "Look outside. If your neighbors are dark too, it's a brownout and the power will come back by itself.", s: [], a: "If it's only your house, call an electrician.", c: ["elec"] },
     bill: { t: "My bill is getting high", i: "peso", tone: 0, l: "Spending shows you where the money goes.", s: ["See which day and which hour cost you the most.", "Night owls shows what your home costs while everyone is asleep."], c: [] },
-    ring: { t: "What the ring and the house mean", i: "info", tone: 0, l: "It shows how much electricity your home is using this very moment.", s: ["A little green: only small things are on.", "A lot of green: something big is on, like an aircon, iron or water heater. The fish on the roof spins faster too.", "Orange ring, worried face: something needs checking.", "Red ring, scared face: act now. The app tells you what to do."], c: [] },
-    how: { t: "What Hearthline can do", i: "home", tone: 0, l: "It watches your electricity and tells you when something looks wrong.", s: ["It shows what you're spending.", "It can spot many electricity leaks and weak or strong power.", "It can't tell which appliance is faulty. That's a job for an electrician.", "It can't turn your power off, and it can't see everything. If something smells, sparks or tingles, stay away from it and call."], a: "You need the app open to see a warning.", c: [] },
+    ring: { t: "What the ring and the house mean", i: "info", tone: 0, l: "It shows how much electricity your home is using this very moment.", s: ["A little green: only small things are on.", "A lot of green: something big is on, like an aircon, iron or water heater. The fish on the roof spins faster too.", "Orange ring, worried face: something needs checking."], c: [] },
+    how: { t: "What Hearthline can do", i: "home", tone: 0, l: "It shows what you're spending, and tells you when your power is too weak or too strong.", s: ["It can't turn your power off.", "It doesn't check your wires or appliances for faults. That's a job for an electrician.", "If something smells, sparks or tingles, stay away from it and call, even if the app looks fine."], a: "You need the app open to see a warning.", c: [] },
     wire: { t: "Wiring", i: "check", tone: 0, l: "No leaks found right now.", s: ["Hearthline looks for electricity escaping from your wires and appliances. That's what causes shocks.", "If it finds any, you'll see it here."], a: "If anything tingles when you touch it, stay away from it and call an electrician, even if this is green.", c: [] },
     wire0: { t: "Wiring isn't being checked yet", i: "info", tone: 0, l: "Your installer still has to finish setting up the leak sensor.", s: ["Until then, the app can't warn you about leaks.", "If anything tingles when you touch it, stay away from it and call an electrician."], c: ["elec"] },
     pow: { t: "Power supply", i: "check", tone: 0, l: "The power coming into your home is steady.", s: ["Power that's too weak or too strong can damage your ref, aircon and TV.", "If that happens, you'll see it here."], c: [] },
@@ -672,7 +673,7 @@
   var seen = { ts: 0, leak: [0, 0], volt: [0, 0] };
   function judge(d) {
     if (!has(d, "ts") || d.ts === seen.ts) return; var first = !seen.ts || d.ts - seen.ts > 60000; seen.ts = d.ts;
-    var now = { leak: !has(d, "leak_ma") ? 0 : d.leak_ma >= 30 ? 2 : d.leak_ma >= 5 ? 1 : 0, volt: !has(d, "v") ? 0 : d.v < 207 ? -1 : d.v > 253 ? 1 : 0 };
+    var now = { leak: !LEAKS || !has(d, "leak_ma") ? 0 : d.leak_ma >= 30 ? 2 : d.leak_ma >= 5 ? 1 : 0, volt: !has(d, "v") ? 0 : d.v < 207 ? -1 : d.v > 253 ? 1 : 0 };
     ["leak", "volt"].forEach(function (k) { var a = seen[k], n = now[k]; if (first || !!n === !!a[1]) a[0] = n; a[1] = n; });
   }
   function loadMonth() { return firstReading(monthStart()).then(function (p) { monthFirst = p; render(); }).catch(fail); }
@@ -710,8 +711,8 @@
     if (k === 1) return { i: "alert", w: "Needs a check", s: "There's a small electricity leak", tone: 1, g: "leak1", act: ["Have an electrician check it", "Hearthline can't tell which appliance or wire it is. You don't need to fix anything yourself.", "", "call", 1] };
     if (v) return { i: "bolt", w: v < 0 ? "Weak power" : "Power too strong", s: "This can damage your appliances", tone: 1, g: v < 0 ? "low" : "high", act: ["Hearthline is watching it", "You'll see Steady here when it's back to normal. If it " + (v < 0 ? "keeps happening" : "doesn't settle soon") + ", call an electrician.", "", "call", 1] };
     if (w === null) return { i: "home", w: "Almost ready", s: "A few steps left", g: "ring" };
-    if (!has(live, "leak_ma") || !has(live, "v")) return { i: "bolt", w: "Power is on", s: use, g: "ring" };
-    return { i: "check", w: "All good", s: use, g: "ring" };
+    if ((LEAKS && !has(live, "leak_ma")) || !has(live, "v")) return { i: "bolt", w: "Power is on", s: use, g: "ring" };
+    return { i: "check", w: LEAKS ? "All good" : "Power looks good", s: use, g: "ring" };
   }
   function ago(ts) { return ts >= dayStart() ? "at " + clock(ts) : "on " + new Date(ts).toLocaleDateString("en-PH", { month: "long", day: "numeric" }); }
   var was = {}, phone = matchMedia("(pointer: coarse)").matches;
@@ -739,7 +740,7 @@
     // Setup list, only until the meter gives its first reading
     var f = withKwh()[0], d = used(f, live), wait = !!KEY && on && w === null && d === null; $("setup").hidden = !wait; $("spend").hidden = $("hchk").hidden = !KEY || wait;
     if (wait) {
-      var L = [["Beacon connected", "Done", 1], ["Power meter", "Your electrician connects this", 0], ["Leak check", has(live, "leak_ma") ? "Done" : "Your installer tests this", has(live, "leak_ma")], ["Your last bill", RATE ? "Done" : "Tap to add it, so you see pesos", !!RATE, "settings"]];
+      var L = [["Beacon connected", "Done", 1], ["Power meter", "Your electrician connects this", 0], ["Leak check", has(live, "leak_ma") ? "Done" : "Your installer tests this", has(live, "leak_ma")], ["Your last bill", RATE ? "Done" : "Tap to add it, so you see pesos", !!RATE, "settings"]]; if (!LEAKS) L.splice(2, 1);
       var h = L.map(function (x, i) { var tag = x[3] && !x[2] ? "button" : "div"; return "<" + tag + ' class="row"' + (x[3] && !x[2] ? " data-set=\"bill\"" : "") + '><span class="chk"><span class="blob ' + (x[2] ? "ok" : "") + '">' + (x[2] ? icon("check") : '<b style="font:700 17px var(--round)">' + (i + 1) + "</b>") + "</span><span>" + x[0] + '<span class="sub">' + x[1] + "</span></span></span></" + tag + ">"; }).join("");
       if (was.setup !== h) { was.setup = h; $("setup").innerHTML = h; }
     }
@@ -766,6 +767,7 @@
       if (!vk) light("cPow", "", "info", "Not checked yet"); else light("cPow", sv ? "warn" : "ok", sv ? "bolt" : "check", sv < 0 ? "Weak right now" : sv ? "Too strong right now" : "Steady");
     }
     light("cBox", on ? "ok" : has(live, "ts") && !err ? "warn" : "", on ? "check" : "off", on ? "Connected" : !KEY ? "Not linked yet" : has(live, "ts") && !err ? "Not connected" : "Checking");
+    $("cWire").hidden = !LEAKS; $("cWire").parentNode.classList.toggle("duo", !LEAKS); $("iL").parentNode.hidden = $("openTest").hidden = !LEAKS;
     $("cWire").onclick = function () { openGuide(!on ? why() : !lk ? "wire0" : sl === 2 ? "leak2" : sl ? "leak1" : "wire"); };
     $("cPow").onclick = function () { openGuide(!on ? why() : !vk ? "pow0" : sv < 0 ? "low" : sv ? "high" : "pow"); };
     $("cBox").onclick = function () { openGuide(on ? "box" : why()); };
@@ -1016,7 +1018,7 @@
   function welcome(step) {
     if (!step) met = true;
     var fine = '<p class="fine">Your Beacon, the small device your installer set up, saves power readings online so you can see them here. Power use can hint at when someone is home, so keep your link private. <button data-doc="privacy">Read the privacy policy</button></p>', logo = '<div class="globe">' + scene() + "</div>";
-    var why3 = [["peso", "Know your bill early", "See today's cost and what the month may come to."], ["alert", "Spot trouble", "Get warned about electricity leaks and weak power while the app is open."], ["phone", "Know who to call", "No fixing things yourself. One tap calls your electrician or 911."]].map(function (x) { return '<div><span class="blob ok">' + icon(x[0]) + '</span><span><b>' + x[1] + '</b><span class="t">' + x[2] + "</span></span></div>"; }).join("");
+    var why3 = [["peso", "Know your bill early", "See today's cost and what the month may come to."], ["alert", "Spot trouble", LEAKS ? "Get warned about electricity leaks and weak power while the app is open." : "Get warned when your power is too weak or too strong, while the app is open."], ["phone", "Know who to call", "No fixing things yourself. One tap calls your electrician or 911."]].map(function (x) { return '<div><span class="blob ok">' + icon(x[0]) + '</span><span><b>' + x[1] + '</b><span class="t">' + x[2] + "</span></span></div>"; }).join("");
     $("wB").innerHTML = step === "link" ? logo + '<h1 id="wT">Add your home</h1><p class="lede">Paste the private link your installer sent you.</p><label class="sr" for="wK">Private link</label><input class="field" id="wK" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste your link here"><p class="oops" id="wE" role="alert"></p><div class="end"><button class="cta" id="wGo">Add my home</button><button class="cta soft" id="wBack">Back</button></div>'
       : step === "agree" ? logo + '<h1 id="wT">Your house says hi!</h1><p class="lede">One last thing before you start.</p>' + (met ? "" : '<div class="why">' + why3 + "</div>") + '<div class="end">' + fine + '<button class="cta" id="wYes">Agree and start</button><button class="cta soft" id="wNo">Don\'t link this home</button></div>'
       : logo + '<h1 id="wT">Welcome to Hearthline</h1><p class="lede">Meet your house. It\'s got things to tell you.</p><div class="why">' + why3 + '</div><div class="end"><button class="cta" id="wAdd">Add my home</button><button class="cta soft" id="wDemo">Look around a demo home</button></div>';
@@ -1032,7 +1034,7 @@
   // ---------- demo ----------
   if (DEMO) {
     $("demoBar").hidden = $("chips").hidden = false; $("demoX").onclick = function () { history.replaceState(null, "", location.pathname); location.reload(); };
-    var chips = function () { $("chips").innerHTML = [["ok", "All good"], ["leak1", "Small leak"], ["leak2", "Dangerous leak"], ["low", "Weak power"], ["out", "Brownout"]].map(function (x) { return '<button data-m="' + x[0] + '" aria-pressed="' + (demo.mode() === x[0]) + '">' + x[1] + "</button>"; }).join(""); };
+    var chips = function () { $("chips").innerHTML = [["ok", "All good"], ["leak1", "Small leak"], ["leak2", "Dangerous leak"], ["low", "Weak power"], ["out", "Brownout"]].filter(function (x) { return LEAKS || !/^leak/.test(x[0]); }).map(function (x) { return '<button data-m="' + x[0] + '" aria-pressed="' + (demo.mode() === x[0]) + '">' + x[1] + "</button>"; }).join(""); };
     chips(); $("chips").onclick = function (e) { var b = e.target.closest("[data-m]"); if (!b) return; demo.pick(b.dataset.m); $("chips").querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); }); seen.ts = 0; loadLive(); };
   }
   document.querySelectorAll("main input, #fanW").forEach(function (i) { i.onkeydown = function (e) { if (e.key === "Enter") i.blur(); }; });
